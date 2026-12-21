@@ -54,7 +54,7 @@ header>*{pointer-events:auto}
 .stack{position:relative;width:min(300px,52vw);aspect-ratio:4/5;margin:4vh auto 0;z-index:2;perspective:900px}
 .stack>div{position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(8,7,8,.45);transform-origin:50% 100%}
 .stack .win{border-radius:0}
-.word{font-weight:600;font-size:clamp(64px,18.6vw,330px);letter-spacing:-.065em;line-height:.8;margin:-.18em 0 0;white-space:nowrap;position:relative;z-index:3}
+.word{font-weight:600;font-size:clamp(46px,13.8vw,250px);letter-spacing:-.065em;line-height:.8;margin:-.18em 0 0;white-space:nowrap;position:relative;z-index:3}
 .word .mask{padding-bottom:.08em}
 .word sup{font-size:.22em;font-weight:500;vertical-align:.25em;letter-spacing:0;margin-left:.05em}
 
@@ -133,7 +133,7 @@ section{padding-block:12vh}
 .card .bot p.part{color:var(--mut);font-size:14px}
 .card .bot p.part b{color:var(--ink);font-weight:500}
 .arc{margin:0 0 64px;position:relative}
-.arc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.arc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:16px}
 .arc::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line)}
 .arc .line{position:absolute;left:0;right:0;top:6px;height:1px;background:var(--ac);transform-origin:0 50%}
 .arc li{position:relative;padding-top:26px}
@@ -181,7 +181,7 @@ footer .fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))
 footer .fr h6{font-size:12px;font-weight:500;color:#9aa0aa;margin:0 0 12px}
 footer .fr a{display:block;text-decoration:none;padding:4px 0}
 footer .fr a:hover{color:var(--ac)}
-footer .big{font-weight:600;font-size:18.6vw;letter-spacing:-.065em;line-height:.78;margin:8vh 0 0;white-space:nowrap;color:#fff}
+footer .big{font-weight:600;font-size:13.8vw;letter-spacing:-.065em;line-height:.78;margin:8vh 0 0;white-space:nowrap;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 
 @media (max-width:860px){
@@ -204,7 +204,7 @@ footer .big{font-weight:600;font-size:18.6vw;letter-spacing:-.065em;line-height:
 </head>
 <body>
 <header id="hd">
-  <a class="logo" href="#top">Matt Sharp<sup>®</sup></a>
+  <a class="logo" href="#top">Matthew Sharp<sup>®</sup></a>
   <nav class="pill" id="pill" aria-label="Sections"><span class="nind"></span>
     <a href="#school" data-s="school">School</a>
     <div class="dd"><a href="#work" data-s="work" aria-haspopup="true">Work <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><div class="menu" id="menu" aria-label="Jump to a company"></div></div>
@@ -218,15 +218,15 @@ footer .big{font-weight:600;font-size:18.6vw;letter-spacing:-.065em;line-height:
 <main id="top">
   <div class="hero wrap">
     <div class="hero-top">
-      <h1>Matt Sharp is a product engineer in Tampa, FL. <span>He builds AI-powered products end to end, from market research to launch.</span></h1>
+      <h1>Matthew Sharp is a product engineer in Tampa, FL. <span>He builds AI-powered products end to end, from market research to launch.</span></h1>
       <span class="yr">Portfolio © 2026</span>
     </div>
     <div class="stack" id="stack">
       <div data-mock="race"></div>
       <div data-mock="dashboard"></div>
-      <div data-photo="Portrait of you" data-tone="warm"></div>
+      <div data-photo="Photo 1 · Portrait" data-tone="warm"></div>
     </div>
-    <p class="word" aria-label="Matt Sharp"><span class="mask"><span id="wm">Matt Sharp</span><sup>®</sup></span></p>
+    <p class="word" aria-label="Matthew Sharp"><span class="mask"><span id="wm">Matthew Sharp</span><sup>®</sup></span></p>
   </div>
 
   <div class="state wrap">
@@ -236,8 +236,8 @@ footer .big{font-weight:600;font-size:18.6vw;letter-spacing:-.065em;line-height:
   <div class="grow" id="grow">
     <div class="sticky">
       <div class="media" id="media">
-        <div data-photo="Wide photo: you at work, or a product shot" data-tone="blue"></div>
-        <div class="cap2"><p>Six companies since 2023, a startup I now run as CTO, and one habit: test everything before it ships.</p><a class="cta light" href="#work">See the work <i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
+        <div data-photo="Photo 2 · You at work (wide)" data-tone="blue"></div>
+        <div class="cap2"><p>Six companies since 2023, a startup I led from a competition to funding, and one habit: test everything before it ships.</p><a class="cta light" href="#work">See the work <i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
       </div>
     </div>
   </div>
@@ -246,15 +246,15 @@ footer .big{font-weight:600;font-size:18.6vw;letter-spacing:-.065em;line-height:
     <p class="lead" id="lead">A product person who writes code, and an engineer who sits in on user calls. <span class="g">I care about the scoping before the build and the testing after it, because that is where products quietly succeed or fail.</span></p>
     <a class="ul" href="#school">Start with school ↗</a>
     <div class="stats" id="stats"></div>
-    <div class="portrait" data-photo="Candid photo of you" data-tone="green"></div>
+    <div class="portrait" data-photo="Photo 3 · Candid" data-tone="green"></div>
   </div>
 
   <section id="school" class="wrap">
-    <div class="sh"><h2>Where It <em class="s">Started</em></h2><p>USF, an internship at Spectrum and teaching with CodePath: the part of the story before the job titles.</p></div>
+    <div class="sh"><h2>Where It <em class="s">Started</em></h2><p>USF, an internship at Spectrum, teaching with CodePath and running tech for HackaBull: the part of the story before the job titles.</p></div>
     <div class="school">
       <div class="cols" id="cols">
-        <div class="c"><div data-photo="Graduation photo" data-tone="warm"></div><div data-photo="Club photo" data-tone="green"></div><div data-photo="Campus photo" data-tone="blue"></div></div>
-        <div class="c"><div data-photo="Degree photo" data-tone="dusk"></div><div data-photo="Internship photo" data-tone="ink"></div><div data-photo="Graduation, friends" data-tone="warm"></div></div>
+        <div class="c"><div data-photo="Photo 4 · Graduation" data-tone="warm"></div><div data-photo="Photo 7 · Teaching or workshop" data-tone="green"></div><div data-photo="Photo 6 · Campus" data-tone="blue"></div></div>
+        <div class="c"><div data-photo="Photo 5 · Diploma" data-tone="dusk"></div><div data-photo="Photo 9 · Spectrum" data-tone="ink"></div><div data-photo="Photo 8 · HackaBull" data-tone="warm"></div></div>
       </div>
       <div class="sch" id="sch"></div>
     </div>
@@ -288,7 +288,7 @@ footer .big{font-weight:600;font-size:18.6vw;letter-spacing:-.065em;line-height:
     <div><h6>Elsewhere</h6><a href="https://github.com/MattSharp05">GitHub</a><a href="https://linkedin.com/in/matthew-sharp-cs">LinkedIn</a></div>
     <div><h6>Design option</h6><a href="index.html">← All three options</a><a href="option-b.html">Option B</a><a href="option-c.html">Option C</a></div>
   </div>
-  <p class="big" aria-hidden="true">Matt Sharp</p>
+  <p class="big" aria-hidden="true">Matthew Sharp</p>
 </footer>
 
 <script src="shared/data.js"></script>
@@ -308,7 +308,7 @@ $('#sch').innerHTML = `<h3>${D.school.degree}</h3><div class="meta">${D.school.u
   <p>${D.school.studied}</p>
   ${[['Internship', D.school.internships], ['Leadership', D.school.leadership]].map(([l, xs]) => `<div class="lbl">${l}</div>
   <ul class="rows">${xs.map(x => `<li><b>${x.t}</b><span>${x.d}</span><p>${x.more}</p></li>`).join('')}</ul>`).join('')}
-  <div class="lbl">Clubs</div><div class="chips">${D.school.clubs.slice(1).map(c => `<span>${c}</span>`).join('')}</div>`;
+  ${D.school.clubs.length ? `<div class="lbl">Clubs</div><div class="chips">${D.school.clubs.map(c => `<span>${c}</span>`).join('')}</div>` : ''}`;
 
 $('#stats').innerHTML = D.stats.map(s => `<div><b data-n="${s.n}">${s.n}</b><span>${s.l}</span></div>`).join('');
 
@@ -322,7 +322,7 @@ function panelHTML(w) {
     <div class="img"><div data-mock="${p.mock}" style="height:100%"></div></div>
     <div class="bot"><div class="hd"><h4>${p.t}</h4>${p.kind ? `<span>${p.kind}</span>` : ''}</div><p>${p.d}</p>${p.part ? `<p class="part"><b>My part:</b> ${p.part}</p>` : ''}</div></a>`).join('')}</div>`
     : `<div class="small-note">${w.small ? `Projects at ${w.name} will go here as they ship.` : `Placeholder: one or two projects from ${w.name}, with screenshots.`}</div>`;
-  const arc = w.arc ? `<p class="lab2">How the role grew</p><div class="arc"><span class="line"></span><ol>${w.arc.map(a => `<li><b>${a.t}</b><span>${a.d}</span></li>`).join('')}</ol></div>` : '';
+  const arc = w.arc ? `<p class="lab2">How the role grew</p><div class="arc" style="--n:${w.arc.length}"><span class="line"></span><ol>${w.arc.map(a => `<li><b>${a.t}</b><span>${a.d}</span></li>`).join('')}</ol></div>` : '';
   return `<div class="co"><h3>${w.name}</h3><div class="d"><div class="meta">${w.role} · ${w.when}</div><p>${w.blurb}</p>
     <div class="chips">${w.duties.map(d => `<span>${d}</span>`).join('')}</div>
     ${w.stack ? `<div class="stackrow">Built with ${w.stack.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div></div>${arc}${projects}`;

@@ -86,34 +86,109 @@ Nothing here is final. Fix anything that is wrong, especially "My part", which o
 
 ## Gogentic.ai
 
-### Crash Course: the "accounting project" (client)
+**Story (from your dump):**
+- **Launchpad:** a 12-week startup competition. I was made team lead of 5–6 developers. We built ShapeMint, pitched to the board every week and changed the product based on their feedback. We won the midpoint check-in.
+- **Funding:** ShapeMint was picked for funding, and I carried on as CTO with a new team.
+- **Hired:** during the Launchpad the board picked me out of the cohort, and the CEO reached out personally to hire me for client work.
+- **Client work:** three clients: Z School, a children's literacy program, and an accounting course.
+
+**On the site I left out** that the company dissolved and that ShapeMint stalled. The dates show it ended, which is enough. The one exception is Broadcast: its card says ShapeMint taught you that marketing matters, which turns the stall into a reason you built something.
+
+### Z School (client, 3 projects)
+**Site copy:** The zschool.ai website for an AI executive-education school, plus the tools that run its courses.
+
+- **zschool.ai:**
+  - React, TypeScript, Three.js (R3F) and Express. About 15 3D scenes.
+  - A walking 3D guide character you can chat with. It uses GPT-4o with a knowledge-base prompt, plus throttling so it doesn't overspend.
+- **Canvas enrollment dashboard:**
+  - Syncs courses, sections, enrollments and progress from Canvas LMS into Supabase.
+  - CSV roster import, student de-duplication, and four staff roles.
+- **Course feedback aggregator:**
+  - Turns course reviews into ranked fixes, scored by impact and effort.
+  - About 50 tests.
+  - It is rule-based, not AI, so the site doesn't call it AI.
+
+**Screenshot:** zschool.ai, which I can capture myself.
+
+**Keep off:** partner logos, the client copy deck, the Canvas hostname, course names.
+
+**⚠ Urgent:**
+- **coursefeedbackaggregator is PUBLIC** and contains real reviewers' names, emails and comments (`public/courses/*/reviews.json`, 47 emails). Make the repo private now. Removing the files alone doesn't help, because they stay in git history.
+- **The private repos have live keys committed in `.env`:**
+  - zschool_PBG_website: an OpenAI key.
+  - Canvas dashboard: the Supabase service-role key, a Canvas access token and a developer key.
+
+  Rotate these, or tell Z School to. The Canvas dashboard also puts the Canvas token into browser code (`VITE_` variables), which is worth telling them about.
+
+### Reading games (client: literacy program) — needs your approval
+**What it is:**
+- More than 15 browser phonics and sight-word games (bingo, runner, platformer, catch, memory, spelling bee), plus narrated story adventures with mini-games, for kids aged 4–10.
+- ElevenLabs voices, with caching and a fallback to the browser's voice.
+- Supabase accounts, progress, achievements and parental time limits.
+- An embed mode that sends each answer to an adaptive learning service.
+- Stack: React 19, TypeScript, Vite, Howler, Three.js.
+
+Pick one level. **(A) is live on the site now.**
+- **(A) Anonymized, no visuals:**
+  - "Over 15 browser games and narrated story adventures that help kids aged 4 to 10 learn to read, for a children's literacy program."
+  - The name ReaderBee, Fisher and the story characters are not shown.
+- **(B) Named client, no visuals:** "…for Fisher Investments' philanthropy program." Use this only if they say naming them is fine.
+- **(C) With visuals, written approval only:**
+  - Safe-looking UI: `screenshots/game-completion-modal.png`, `voice-settings.png`, `login-screen.png`.
+  - Plain game art (apples, basket, bee).
+  - Never the story art (Carlos, Sophie) or the navbar shots.
+
+**Keep private:** the partner's URLs and company name in the code, the story authors' names, and the copyrighted story art.
+
+**⚠ Rotate:** `.env`, `setup-env.sh` and `test-elevenlabs.js` contain what look like a real ElevenLabs key and Supabase keys. Never make this repo public.
+
+**Check:** which games did you build yourself? The docs mention a partner frontend team.
+
+### Crash Course (client: accounting course)
 **Site copy:** An accounting course turned into a game. The professor lays out lessons on a 2D map; students walk it in 3D and beat quiz bosses at each checkpoint.
 
-**Case study:**
-- **Map editor:** Built with React Flow. It compiles into a 3D world with Three.js / R3F, Rapier physics and a character controller.
-- **Game layer:** Quiz boss battles, XP, levels and badges.
+- **Map editor:** React Flow, compiled into a 3D world with R3F, Rapier physics and a character controller.
+- **Game layer:** quiz boss battles, XP, levels and badges.
 - **AI (OpenAI):**
   - A tutor chat that reads the course PDFs.
-  - Lecture videos are transcribed after the audio is pulled out in the browser with ffmpeg.wasm, which keeps files under the upload limit.
-  - Quizzes are generated from course material or parsed from past exams, with JSON checks and a retry.
+  - Lecture transcription, with audio pulled out in the browser using ffmpeg.wasm.
+  - Quizzes generated from the material or parsed from past exams.
 
-**Keep off:** The professor's name (it's used for the tutor persona) unless they agree.
+**Keep off:** the professor's name.
 
-**Check:** Is this also the "B2B game"? If not, which repo is the B2B game, and which are the websites (maybe zschool_PBG_website)?
-
-### ShapeMint (Launchpad, now CTO)
+### ShapeMint (Launchpad, then CTO)
 **Site copy:** Turn a prompt or a photo into a 3D model, then order a real print from manufacturing partners.
 
-**Case study:**
-- **Pipeline:** fal.ai image edit (4 variations to pick from), then a Meshy mesh, then headless Blender on Modal to repair, hollow and scale it, then vendor quotes, Stripe checkout and fulfilment webhooks.
-- **Vendors:** Slant3D, Shapeways, Treatstock, CraftCloud and Sculpteo behind one quote, and one cart can split across vendors.
-- **Prompts:** Written for printability: solid base, no thin overhangs, one connected piece.
-- **Stack:** React, TypeScript, Vite, R3F, Supabase (about 51 edge functions), Modal, Stripe.
-- **Size:** About 47k lines.
+- **Pipeline:**
+  - fal.ai image edit, then a Meshy mesh.
+  - Blender on Modal repairs and hollows the mesh.
+  - Quotes from 5 vendors, then Stripe checkout.
+- **Your part:** led 5–6 developers for 12 weeks with weekly pitches, won the midpoint, was picked for funding, then CTO with a new team.
 
-**Screenshot:** The hero and showcase PNGs in `frontend/public/images/landing/`, plus the live viewer at shapemint.dev.
+**⚠ Urgent:** the public repo has a Supabase service_role key in `frontend/scripts/create-user-prod.ts`, plus more keys in `create-user.ts` and `auth-test-payloads.txt`. Rotate them.
 
-**⚠ Urgent:** `frontend/scripts/create-user-prod.ts` has a hardcoded Supabase **service_role** key. `create-user.ts` and `auth-test-payloads.txt` hold more keys. The repo is public, so rotate those keys in Supabase now, then remove them from the code. They stay in git history, so rotating is what actually fixes it.
+---
+
+## alfred_
+**Site copy:**
+- An early-stage startup building one dashboard for your whole day: over 20 productivity widgets (calendar, email, RSS, habit trackers).
+- Founding intern, part-time, working as a software and product engineer.
+- I joined brainstorming and feature ideation, then built my assigned widgets end to end.
+
+**Check:** which widgets did you build? Naming two or three makes this much stronger.
+
+## Pagan Interactive
+**Site copy:**
+- First job after college, as a Product Associate.
+- Pure product work: scoped 6–7 apps from idea to PRDs and Jira tickets.
+- The studio ran out of money before launch, and the scoping skills carried into every job after.
+
+**Check:** your resume calls this "Software Engineer… built cross-platform mobile apps with React Native", but your dump says it was pure product work. The site now says Product Associate. Make the resume match, because recruiters compare the two.
+
+## PDMI
+**Site copy:** Part-time since Nov 9, 2026. I build features in COBOL, and my main job is using AI to move that code to modern frameworks.
+
+**Check:** your exact title, and whether "COBOL" can be said publicly.
 
 ---
 
@@ -124,7 +199,7 @@ Nothing here is final. Fix anything that is wrong, especially "My part", which o
 | **AI workflow** | The Claude Code plugin I ship everything with: a Notion ticket becomes a tested, reviewed, merged pull request. | Make one: a diagram of the stages, or a clip of a run page in Notion | Personal Notion page names |
 | **Kart racer** | A browser kart racer with online multiplayer, split-screen, and phones as controllers. Live: kart-racer-alpha.vercel.app | Fresh captures of the original tracks (canopy, frostpeak, neon harbour), split-screen, the phone controller | **Don't show or mention MK8 Mode** or any `mk8-*` image. Item names copy Mario Kart (shell, banana, star), so show tracks and racers, not items. Call it an "arcade kart racer". |
 | **Trip** | An iPhone trip planner: every booking in one wallet, a map-first itinerary, and events on your dates. | `video-editor/projects/trip-social-01/refs/app/*.png` (real app screens) | Supabase project ref and Expo ID in CLAUDE.md |
-| **Game night** | Still a placeholder | — | Which repo is it? I couldn't find it |
+| **Game night** | Party games for a room: one TV hosts, and up to 10 phones join by QR code. No app, no accounts. 7 games, including Reverse. | Photo of a TV plus phones mid-game, and a phone recording of a Reverse round | The code is on `main`, and Claude Code wrote the commits. Say "designed and directed with AI agents". Keep it non-commercial, because some content packs are licensed that way |
 | **Broadcast** | My own system that schedules, posts and measures short videos across social accounts. | `tests/e2e/canvas.visual.spec.ts-snapshots/canvas-busy-*.png` | Decide whether to show the account and brand names and the avatar persona |
 | **AI video studio** (was "Video editor") | Claude writes, voices, animates and renders short videos from a brief, then hands them to Broadcast. | `projects/code-history-01/stills/*.png`, `trip-social-01/stills/styles/*.png`, or better, a finished video | Your voice recordings, the persona files, SFX with unverified rights. Vendored skills (cstack) aren't your code |
 | **ShapeMint** | Prompt or photo in, printed object out. | See above | See above |
