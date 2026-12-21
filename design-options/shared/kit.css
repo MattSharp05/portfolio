@@ -105,7 +105,7 @@
 /* Odometer */
 .odo{display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1}
 .odo-col{display:flex;flex-direction:column}
-.odo-col span{height:1em;line-height:1}
+.odo-col span{height:1em;line-height:1;align-self:flex-start}
 
 @media (prefers-reduced-motion: reduce){
   .mk-flow path{animation:none}

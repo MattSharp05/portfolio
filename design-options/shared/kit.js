@@ -72,6 +72,8 @@
       ? `<span class="odo"><span class="odo-col">${rep(10, i => `<span>${i}</span>`)}<span>${ch}</span></span></span>`
       : `<span>${ch}</span>`).join('');
     el.setAttribute('aria-label', s);
+    // each column is as wide as its final digit, so "1st" doesn't gap
+    el.querySelectorAll('.odo').forEach(o => { o.style.width = o.querySelector('.odo-col').lastElementChild.getBoundingClientRect().width + 'px'; });
     return [...el.querySelectorAll('.odo-col')];
   }
 
