@@ -6,6 +6,3 @@ next-env.d.ts
 .vercel
 .env*
 .DS_Store
-
-# The resume PDF is added once Matthew confirms the public version.
-public/resume.pdf
