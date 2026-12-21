@@ -119,3 +119,10 @@
 .dg-l{font:400 13.5px "Kalam","Comic Sans MS",cursive;fill:#2176ff;}
 .dg-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 15px "Kalam",cursive;color:#4a4f57}
 .dg-legend i{display:inline-block;width:14px;height:14px;border:1.5px solid #1e1e1e;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+/* real photos */
+[data-photo].has-img{background:#dfe7ef}
+[data-photo].has-img::after{display:none}
+[data-photo].has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+[data-photo].fit-contain{background:#f7f3e6}
+[data-photo].fit-contain img{object-fit:contain;padding:6%}

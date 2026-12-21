@@ -36,6 +36,9 @@ window.PF = {
       { t: 'HackaBull', d: 'Head of Technology · USF’s hackathon',
         more: 'Built the hackathon website for registration and submissions. Also a judge and a mentor, helping teams with technical problems.' }
     ],
+    certs: [
+      { t: 'Context Engineering Certification', d: 'Gogentic.ai Launchpad · 2025', img: 'photos/launchpad-certificate.jpg' }
+    ],
     clubs: [],
     photos: ['Graduation photo', 'Degree photo', 'Campus or club photo']
   },
@@ -85,7 +88,7 @@ window.PF = {
         { t: 'Client projects', d: 'Z School, a literacy program, an accounting course.' }
       ],
       projects: [
-        { t: 'ShapeMint', dg: 'shape', kind: 'Launchpad · CTO', mock: 'shape', tags: ['Meshy', 'Blender', 'Stripe'],
+        { t: 'ShapeMint', dg: 'shape', kind: 'Launchpad · CTO', mock: 'shape', photo: 'photos/shapemint-print-dog.jpg', pos: '50% 48%', alt: 'A full-colour 3D print of a dog, made from a photo with ShapeMint', tags: ['Meshy', 'Blender', 'Stripe'],
           d: 'Turn a prompt or a photo into a 3D model, then order a real print from manufacturing partners.',
           part: 'Led a team of 5–6 developers through 12 weeks of building and weekly pitches to the board. We won the midpoint and were picked for funding. As CTO I kept building with a new team.' },
         { t: 'Z School', kind: 'Client · 3–4 projects', mock: 'site', tags: ['Three.js', 'GPT-4o', 'Canvas LMS'], live: 'https://www.zschool.ai',
@@ -135,7 +138,7 @@ window.PF = {
     { t: 'AI video studio', dg: 'video', mock: 'editor', tags: ['Remotion', 'TTS', 'Whisper'], repo: 'video-editor',
       d: 'Claude writes, voices, animates and renders short videos from a brief, then hands them to Broadcast.',
       pts: ['Local open-source voices, checked word for word against the script with Whisper', 'Animation in code with Remotion and Three.js, timed to the voice', 'One pipeline from idea to a scheduled post'] },
-    { t: 'ShapeMint', dg: 'shape', mock: 'shape', tags: ['AI', '3D printing', 'Blender'], repo: 'shapeMint',
+    { t: 'ShapeMint', dg: 'shape', mock: 'shape', photo: 'photos/shapemint-print-knights.jpg', pos: '50% 55%', alt: 'Two 3D-printed knight figures generated with ShapeMint', tags: ['AI', '3D printing', 'Blender'], repo: 'shapeMint',
       d: 'Prompt or photo in, printed object out. Born at Gogentic’s Launchpad, where I led the team and became CTO.',
       pts: ['AI image, AI mesh, Blender repair, print order: one pipeline', 'Five 3D-printing vendors behind one quote and checkout', 'Serverless Blender repairs and hollows meshes to cut print cost'] }
   ],

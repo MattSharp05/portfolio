@@ -92,10 +92,10 @@ section{padding-block:12vh}
 
 /* school */
 .school{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
-.cols{grid-column:1/span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;height:115vh;overflow:hidden;border-radius:16px}
+.cols{grid-column:1/span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .cols .c{display:flex;flex-direction:column;gap:16px}
 .cols [data-photo]{border-radius:14px;aspect-ratio:3/4;flex:none}
-.cols .c:nth-child(2){margin-top:-30%}
+.cols .c:nth-child(2){margin-top:18%}.cols [data-photo].wide{aspect-ratio:4/3}
 .sch{grid-column:9/span 4;align-self:start;position:sticky;top:110px}
 .sch h3{font-size:28px;font-weight:500;letter-spacing:-.03em;margin:0 0 4px;line-height:1.1}
 .meta{font-size:13px;color:var(--mut)}
@@ -184,6 +184,7 @@ footer .fr a:hover{color:var(--ac)}
 footer .big{font-weight:600;font-size:13.8vw;letter-spacing:-.065em;line-height:.78;margin:8vh 0 0;white-space:nowrap;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 
+.cert{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.cert [data-photo]{aspect-ratio:4/3;border-radius:10px}.cert [data-photo].fit-contain{background:#f4f4f6}.cert [data-photo].fit-contain img{padding:4%}.cert b{display:block;font-weight:500}.cert span{font-size:14px;color:var(--mut)}
 /* how it works */
 .how .board{background:#fff;border-radius:22px;padding:clamp(14px,2.4vw,34px);box-shadow:0 0 0 1px var(--line),0 30px 60px -45px rgba(8,7,8,.35)}
 .how .htabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
@@ -196,7 +197,7 @@ footer .big{font-weight:600;font-size:13.8vw;letter-spacing:-.065em;line-height:
 .howbtn{font:inherit;font-size:13px;border:0;border-radius:999px;padding:7px 13px 7px 11px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .25s,color .25s}
 .howbtn:hover{background:var(--ink);color:#fff}
 .howbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
-.card .img{position:relative}.card .img .howbtn{position:absolute;left:12px;bottom:12px;z-index:2}
+.card .img{position:relative}.card .img.ph,.pc .img.ph{padding:0;position:relative}.card .img .howbtn{position:absolute;left:12px;bottom:12px;z-index:2}
 .pc .howbtn{margin:0 0 14px}
 dialog.dlg{border:0;padding:0;border-radius:22px;width:min(1240px,94vw);max-height:90vh;background:#fff;box-shadow:0 40px 120px -30px rgba(8,7,8,.5)}
 dialog.dlg::backdrop{background:rgba(8,7,8,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -213,7 +214,7 @@ dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
   .arc ol{grid-template-columns:minmax(0,1fr);gap:18px}.arc::before,.arc .line{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}.arc .line{transform-origin:50% 0}.arc li{padding:0 0 0 30px}
   .tabbar{top:70px}
   .intro .lead,.ul,.stats,.intro .portrait,.cols,.sch,.co h3,.co .d,.pc .img,.pc .tx{grid-column:1/-1}
-  .cols{height:80vh}.sch{position:static}
+  .sch{position:static}
   .grid{grid-template-columns:minmax(0,1fr)}
   .pc{position:relative;top:auto;min-height:0}.pc .tx{text-align:left}.pc .chips{justify-content:flex-start}
   .grow .media{width:80vw;height:50vh}
@@ -245,7 +246,7 @@ dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
     <div class="stack" id="stack">
       <div data-mock="race"></div>
       <div data-mock="dashboard"></div>
-      <div data-photo="Photo 1 · Portrait" data-tone="warm"></div>
+      <div data-photo="Photo 1 · Portrait" data-src="photos/headshot.jpg" data-pos="51% 40%" data-zoom="1.55" data-alt="Matthew at the Grand Canyon" data-tone="warm"></div>
     </div>
     <p class="word" aria-label="Matthew Sharp"><span class="mask"><span id="wm">Matthew Sharp</span><sup>®</sup></span></p>
   </div>
@@ -257,7 +258,7 @@ dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
   <div class="grow" id="grow">
     <div class="sticky">
       <div class="media" id="media">
-        <div data-photo="Photo 2 · You at work (wide)" data-tone="blue"></div>
+        <div data-photo="Photo 2 · You at work (wide)" data-src="photos/at-work.jpg" data-pos="50% 56%" data-alt="Matthew at his desk with code on screen, downtown Tampa behind him" data-tone="blue"></div>
         <div class="cap2"><p>Six companies since 2023, a startup I led from a competition to funding, and one habit: test everything before it ships.</p><a class="cta light" href="#work">See the work <i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
       </div>
     </div>
@@ -267,15 +268,15 @@ dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
     <p class="lead" id="lead">A product person who writes code, and an engineer who sits in on user calls. <span class="g">I care about the scoping before the build and the testing after it, because that is where products quietly succeed or fail.</span></p>
     <a class="ul" href="#school">Start with school ↗</a>
     <div class="stats" id="stats"></div>
-    <div class="portrait" data-photo="Photo 3 · Candid" data-tone="green"></div>
+    <div class="portrait" data-photo="Photo 3 · Candid" data-src="photos/candid.jpg" data-pos="50% 30%" data-alt="Matthew outside the US Capitol" data-tone="green"></div>
   </div>
 
   <section id="school" class="wrap">
     <div class="sh"><h2>Where It <em class="s">Started</em></h2><p>USF, an internship at Spectrum, teaching with CodePath and running tech for HackaBull: the part of the story before the job titles.</p></div>
     <div class="school">
       <div class="cols" id="cols">
-        <div class="c"><div data-photo="Photo 4 · Graduation" data-tone="warm"></div><div data-photo="Photo 7 · Teaching or workshop" data-tone="green"></div><div data-photo="Photo 6 · Campus" data-tone="blue"></div></div>
-        <div class="c"><div data-photo="Photo 5 · Diploma" data-tone="dusk"></div><div data-photo="Photo 9 · Spectrum" data-tone="ink"></div><div data-photo="Photo 8 · HackaBull" data-tone="warm"></div></div>
+        <div class="c"><div data-photo="Photo 4 · Graduation" data-src="photos/graduation.jpg" data-pos="50% 32%" data-alt="Matthew in cap and gown at USF" data-tone="warm"></div><div data-photo="Photo 6 · Campus" data-src="photos/usf-sign.jpg" data-pos="50% 55%" data-alt="Matthew at the University of South Florida sign" data-tone="blue"></div><div class="wide" data-photo="Photo 7 · Teaching or workshop" data-src="photos/github-workshop.jpg" data-pos="62% 55%" data-alt="Matthew teaching a GitHub workshop to a room of students" data-tone="green"></div></div>
+        <div class="c"><div class="wide" data-photo="Photo 5 · Diploma" data-src="photos/diploma.jpg" data-pos="50% 50%" data-alt="USF diploma: Bachelor of Science in Computer Science" data-fit="contain" data-tone="dusk"></div><div data-photo="Photo 8 · HackaBull" data-src="photos/hackabull.jpg" data-pos="40% 40%" data-alt="Matthew at HackaBull wearing an organizer badge" data-tone="warm"></div><div data-photo="Photo 9 · Spectrum" data-src="photos/spectrum-interns.jpg" data-pos="60% 50%" data-alt="Matthew with his Spectrum intern group" data-tone="ink"></div></div>
       </div>
       <div class="sch" id="sch"></div>
     </div>
@@ -338,6 +339,7 @@ $('#sch').innerHTML = `<h3>${D.school.degree}</h3><div class="meta">${D.school.u
   <p>${D.school.studied}</p>
   ${[['Internship', D.school.internships], ['Leadership', D.school.leadership]].map(([l, xs]) => `<div class="lbl">${l}</div>
   <ul class="rows">${xs.map(x => `<li><b>${x.t}</b><span>${x.d}</span><p>${x.more}</p></li>`).join('')}</ul>`).join('')}
+  ${D.school.certs ? `<div class="lbl">Certification</div>${D.school.certs.map(c => `<div class="cert"><div data-photo="${c.t}" data-src="${c.img}" data-alt="${c.t} certificate" data-fit="contain"></div><div><b>${c.t}</b><span>${c.d}</span></div></div>`).join('')}` : ''}
   ${D.school.clubs.length ? `<div class="lbl">Clubs</div><div class="chips">${D.school.clubs.map(c => `<span>${c}</span>`).join('')}</div>` : ''}`;
 
 $('#stats').innerHTML = D.stats.map(s => `<div><b data-n="${s.n}">${s.n}</b><span>${s.l}</span></div>`).join('');
@@ -349,7 +351,7 @@ function panelHTML(w) {
   const n = w.projects.length;
   const projects = n ? `<div class="grid">${w.projects.map((p, i) => `
     <article class="card"><div class="top"><span>${p.tags.join(', ')}</span><span>${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span></div>
-    <div class="img"><div data-mock="${p.mock}" style="height:100%"></div>${p.dg ? `<button class="howbtn" data-dg="${p.dg}" type="button"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="5" height="4" rx="1"/><rect x="9.5" y="9.5" width="5" height="4" rx="1"/><path d="M6.5 4.5h3a2 2 0 0 1 2 2v3"/></svg>How it works</button>` : ''}</div>
+    <div class="img${p.photo ? ' ph' : ''}">${p.photo ? `<div data-photo="${p.t}" data-src="${p.photo}" data-pos="${p.pos || '50% 50%'}" data-alt="${p.alt || p.t}" style="position:absolute;inset:0"></div>` : `<div data-mock="${p.mock}" style="height:100%"></div>`}${p.dg ? `<button class="howbtn" data-dg="${p.dg}" type="button"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="5" height="4" rx="1"/><rect x="9.5" y="9.5" width="5" height="4" rx="1"/><path d="M6.5 4.5h3a2 2 0 0 1 2 2v3"/></svg>How it works</button>` : ''}</div>
     <div class="bot"><div class="hd"><h4>${p.t}</h4>${p.kind ? `<span>${p.kind}</span>` : ''}</div><p>${p.d}</p>${p.part ? `<p class="part"><b>My part:</b> ${p.part}</p>` : ''}</div></article>`).join('')}</div>`
     : `<div class="small-note">${w.small ? `Projects at ${w.name} will go here as they ship.` : `Placeholder: one or two projects from ${w.name}, with screenshots.`}</div>`;
   const arc = w.arc ? `<p class="lab2">How the role grew</p><div class="arc" style="--n:${w.arc.length}"><span class="line"></span><ol>${w.arc.map(a => `<li><b>${a.t}</b><span>${a.d}</span></li>`).join('')}</ol></div>` : '';
@@ -368,7 +370,7 @@ $('#gantt').innerHTML = `<div class="g-cols">${Array.from({ length: span }, (_, 
   }).join('')}</div>`;
 
 $('#pstack').innerHTML = D.personal.map((p, i) => `<article class="pc" style="--i:${i}">
-  <div class="img"><div data-mock="${p.mock}" style="height:100%"></div></div>
+  <div class="img${p.photo ? ' ph' : ''}">${p.photo ? `<div data-photo="${p.t}" data-src="${p.photo}" data-pos="${p.pos || '50% 50%'}" data-alt="${p.alt || p.t}" style="position:absolute;inset:0"></div>` : `<div data-mock="${p.mock}" style="height:100%"></div>`}</div>
   <div class="tx"><div class="n">${String(i + 1).padStart(2, '0')} / ${String(D.personal.length).padStart(2, '0')}</div><h3>${p.t}</h3><p>${p.d}</p>${p.pts && p.pts.length ? `<ul class="pts">${p.pts.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${p.dg ? `<button class="howbtn" data-dg="${p.dg}" type="button"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="5" height="4" rx="1"/><rect x="9.5" y="9.5" width="5" height="4" rx="1"/><path d="M6.5 4.5h3a2 2 0 0 1 2 2v3"/></svg>How it works</button>` : ''}<div class="chips">${p.tags.map(t => `<span>${t}</span>`).join('')}</div></div></article>`).join('');
 
 $('#mq').innerHTML = Array(4).fill(`<span>Open to work</span><em class="s">—</em><span>Product</span><em class="s">·</em><span>AI engineering</span><em class="s">·</em><span>Testing</span><em class="s">—</em>`).join('');
@@ -511,8 +513,8 @@ if (window.gsap) {
     gsap.from('.intro .portrait', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.intro .portrait', start: 'top 85%' } });
 
     // school photo columns move against each other
-    gsap.to('#cols .c:nth-child(1)', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.to('#cols .c:nth-child(2)', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to('#cols .c:nth-child(1)', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to('#cols .c:nth-child(2)', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from('#sch > *', { y: 30, opacity: 0, stagger: .06, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '#sch', start: 'top 80%' } });
 
     // first tab's cards

@@ -41,6 +41,12 @@
     root.querySelectorAll('[data-photo]').forEach(el => {
       if (el.dataset.done) return;
       el.dataset.done = 1;
+      if (el.dataset.src) {
+        el.classList.add('has-img');
+        if (el.dataset.fit) el.classList.add('fit-' + el.dataset.fit);
+        el.insertAdjacentHTML('afterbegin', `<img src="${el.dataset.src}" alt="${el.dataset.alt || ''}" loading="lazy" decoding="async" style="object-position:${el.dataset.pos || '50% 50%'}${el.dataset.zoom ? `;transform:scale(${el.dataset.zoom});transform-origin:${el.dataset.pos}` : ''}">`);
+        return;
+      }
       el.setAttribute('role', 'img');
       el.setAttribute('aria-label', 'Placeholder: ' + el.dataset.photo);
       el.insertAdjacentHTML('beforeend', `<span class="ph-tag">${el.dataset.photo}</span>`);
