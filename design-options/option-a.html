@@ -63,12 +63,50 @@ header>*{pointer-events:auto}
 .state h2{font-weight:400;font-size:clamp(40px,7.4vw,112px);line-height:1;letter-spacing:-.045em;margin:0}
 .state .cap{display:inline-block;width:1.9em;height:.8em;border-radius:999px;overflow:hidden;vertical-align:.02em;margin-left:.15em}
 .state .cap .win{border-radius:0;box-shadow:none}
-.grow{height:220vh;position:relative}
-.grow .sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
-.grow .media{position:relative;width:46vw;height:56vh;border-radius:24px;overflow:hidden}
-.grow .media [data-photo]{position:absolute;inset:-6%}
-.grow .cap2{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#fff;z-index:2}
+.grow{position:relative;height:320vh}
+.grow.code{height:460vh}
+.gv{display:none}body[data-grow="wall"] .grow.wallv,body[data-grow="code"] .grow.code{display:block}
+.grow .sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.grow .cap2{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#fff;z-index:4}
 .grow .cap2 p{font-size:clamp(18px,2vw,26px);line-height:1.2;max-width:460px;margin:0;letter-spacing:-.01em}
+/* version switch (prototype only) */
+.gswitch{position:absolute;top:86px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:2px;background:var(--ink);color:#fff;border-radius:999px;padding:4px 4px 4px 14px;font-size:12px;box-shadow:0 10px 30px -12px rgba(8,7,8,.5)}
+.gswitch span{opacity:.6;margin-right:8px}
+.gswitch button{all:unset;cursor:pointer;white-space:nowrap;padding:7px 14px;border-radius:999px;font-weight:500}
+.gswitch button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.gswitch button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* 1 · wall of real work */
+.wall{position:absolute;left:-8vw;right:-8vw;top:-14vh;bottom:-14vh;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;transform:rotate(-5deg)}
+.wall .wc{display:flex;flex-direction:column;gap:14px}
+.wall .wc:nth-child(even){transform:translateY(-18%)}
+.wall .wt{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(8,7,8,.45),0 0 0 1px rgba(8,7,8,.06);flex:none}
+.wall .wt img{display:block;width:100%;height:auto}
+.wshade{position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(8,7,8,.92) 0,rgba(8,7,8,.55) 38%,rgba(8,7,8,0) 70%);opacity:0;pointer-events:none}
+.wcount{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 72px);z-index:4;color:#fff;text-align:right;opacity:0}
+.wcount b{display:block;font-size:clamp(64px,10vw,150px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.wcount span{font-size:14px;opacity:.75}
+/* 3 · code becomes product */
+.grow.code .sticky{display:grid;place-items:center;background:var(--bg)}
+.ed{position:relative;width:min(64vw,1040px);height:min(64vh,640px);border-radius:18px;overflow:hidden;background:#0d1117;color:#e6edf3;box-shadow:0 40px 80px -40px rgba(8,7,8,.6),0 0 0 1px rgba(8,7,8,.1);z-index:2}
+.ed .bar{position:absolute;inset:0 0 auto;height:42px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#161b22;border-bottom:1px solid rgba(255,255,255,.08);z-index:3}
+.ed .bar i{width:11px;height:11px;border-radius:50%;background:#3a3f47}
+.ed .etabs{position:relative;margin-left:14px;height:42px;flex:1}
+.ed .tab{position:absolute;inset:0;display:flex;align-items:center;font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9da7b3;opacity:0}
+.ed .tab b{color:#e6edf3;font-weight:500;margin-left:10px;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.06)}
+.ed .pane{position:absolute;inset:42px 0 0;opacity:0}
+.grow.code .sticky .ed .pane .shot{inset:0}
+.ed pre{margin:0;padding:28px 32px;font:400 clamp(13px,1.3vw,19px)/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:hidden}
+.ed pre .ln{display:block;clip-path:inset(0 100% 0 0)}
+.ed pre .ln::before{content:attr(data-n);display:inline-block;width:2.4em;color:#4b5563;user-select:none}
+.ed .k{color:#ff7b72}.ed .f{color:#d2a8ff}.ed .st{color:#a5d6ff}.ed .c{color:#8b949e}.ed .n{color:#79c0ff}
+.ed .shot{position:absolute;inset:0;background:#fff;clip-path:inset(100% 0 0 0)}
+.ed .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.ed .lab{position:absolute;left:20px;bottom:20px;z-index:2;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;opacity:0}
+.ed .lab em{font-style:normal;opacity:.6;margin-left:8px}
+.ed .shade{position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(8,7,8,.9),rgba(8,7,8,0) 60%);opacity:0;pointer-events:none}
+.ed .cap2{opacity:0}
+.cstep{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;font-size:15px;font-weight:500;color:var(--mut);z-index:1}
+.cstep b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;opacity:.7}
 
 /* intro + stats */
 .intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:16vh 12vh}
@@ -269,11 +307,13 @@ dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
   .sch{position:static}
   .grid{grid-template-columns:minmax(0,1fr)}
   .pc{position:relative;top:auto;min-height:0}.pc .tx{text-align:left}.pc .chips{justify-content:flex-start}
-  .grow .media{width:80vw;height:50vh}
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;left:-20vw;right:-20vw}.wall .wc{gap:10px}.wall .wc:nth-child(n+4){display:none}
+  .wcount{display:none}.grow .cap2{bottom:92px}.gswitch{white-space:nowrap}
+  .ed{width:92vw;height:62vh}.ed pre{padding:20px 16px;font-size:11px}.cstep{display:none}.gswitch{top:76px}
   .grow .cap2{flex-direction:column;align-items:flex-start}.hero .yr{display:none}
   .g-bar b{font-size:11px;padding:0 6px}
 }
-@media (prefers-reduced-motion: reduce){.grow{height:auto}.grow .sticky{position:relative;height:auto;padding:6vh 0}.grow .media{width:92vw;height:70vh}}
+@media (prefers-reduced-motion: reduce){.grow,.grow.code{height:auto}.grow .sticky{position:relative;height:100svh}.wshade,.wcount,.ed .cap2,.ed .shade{opacity:1}.ed pre .ln{clip-path:none}}
 </style>
 </head>
 <body>
@@ -307,10 +347,23 @@ dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
     <h2 class="split">I Build Products <span class="cap"><span data-mock="workflow"></span></span><br>And Solve <em class="s">Complex Problems.</em></h2>
   </div>
 
-  <div class="grow" id="grow">
+  <div class="grow wallv gv" id="grow">
     <div class="sticky">
-      <div class="media" id="media">
-        <div data-photo="Photo 2 · You at work (wide)" data-src="photos/at-work.jpg" data-pos="50% 56%" data-alt="Matthew at his desk with code on screen, downtown Tampa behind him" data-tone="blue"></div>
+      <div class="gswitch" role="group" aria-label="Prototype: pick a version of this section"><span>Version</span><button type="button" data-v="wall">Wall of work</button><button type="button" data-v="code">Code → product</button></div>
+      <div class="wall" id="wall" aria-hidden="true"></div>
+      <div class="wshade"></div>
+      <div class="wcount"><b id="wnum">15</b><span>projects built, at work and on my own</span></div>
+      <div class="cap2"><p>Six roles since 2023. Each one taught me what works, and all of it goes into how I build.</p><a class="cta light" href="#work">See the work <i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
+    </div>
+  </div>
+  <div class="grow code gv" id="growc">
+    <div class="sticky">
+      <div class="gswitch" role="group" aria-label="Prototype: pick a version of this section"><span>Version</span><button type="button" data-v="wall">Wall of work</button><button type="button" data-v="code">Code → product</button></div>
+      <div class="cstep" aria-hidden="true"><span><b>01</b>Feedback hub</span><span><b>02</b>ShapeMint</span><span><b>03</b>Kart racer</span></div>
+      <div class="ed" id="ed">
+        <div class="bar"><i></i><i></i><i></i><div class="etabs"><span class="tab">feedback-hub/triage.ts</span><span class="tab">shapemint/print.ts</span><span class="tab">kart-racer/race.ts</span></div></div>
+        <div class="pane"><pre aria-hidden="true"><span class="ln" data-n="1"><span class="c">// every review, email and in-app report lands in one queue</span></span><span class="ln" data-n="2"><span class="k">const</span> item = <span class="k">await</span> queue.<span class="f">next</span>()</span><span class="ln" data-n="3"><span class="k">const</span> out = <span class="k">await</span> claude.<span class="f">triage</span>(item.text, {</span><span class="ln" data-n="4">  schema: TriageSchema,</span><span class="ln" data-n="5">  tasks: [<span class="st">'tag'</span>, <span class="st">'translate'</span>, <span class="st">'draft_reply'</span>],</span><span class="ln" data-n="6">})</span><span class="ln" data-n="7"><span class="k">if</span> (trust.<span class="f">allows</span>(out.tag)) <span class="k">await</span> item.<span class="f">reply</span>(out.reply)</span><span class="ln" data-n="8"><span class="k">else</span> inbox.<span class="f">suggest</span>(item.id, out)</span></pre><div class="shot"><img src="shots/feedback/02-ai-drafted-reply.jpg" alt="Customer feedback hub showing a review with a reply drafted by Claude" loading="lazy" decoding="async"><span class="lab">Customer feedback hub<em>Going Merry</em></span></div></div><div class="pane"><pre aria-hidden="true"><span class="ln" data-n="1"><span class="c">// photo in, printable 3D model out</span></span><span class="ln" data-n="2"><span class="k">const</span> model = <span class="k">await</span> meshy.<span class="f">imageTo3D</span>(photo.url)</span><span class="ln" data-n="3"><span class="k">const</span> printable = <span class="k">await</span> blender.<span class="f">repair</span>(model, {</span><span class="ln" data-n="4">  watertight: <span class="n">true</span>, color: <span class="st">'full'</span>,</span><span class="ln" data-n="5">})</span><span class="ln" data-n="6"><span class="k">const</span> quotes = <span class="k">await</span> Promise.<span class="f">all</span>(</span><span class="ln" data-n="7">  vendors.<span class="f">map</span>(v =&gt; v.<span class="f">quote</span>(printable)),</span><span class="ln" data-n="8">)</span><span class="ln" data-n="9"><span class="k">return</span> <span class="f">cheapest</span>(quotes)</span></pre><div class="shot"><img src="shots/shapemint/03-ai-design-preview.jpg" alt="ShapeMint previewing a 3D design generated from a photo" loading="lazy" decoding="async"><span class="lab">ShapeMint<em>Launchpad · CTO</em></span></div></div><div class="pane"><pre aria-hidden="true"><span class="ln" data-n="1"><span class="c">// one tick of a four-player race</span></span><span class="ln" data-n="2"><span class="k">function</span> <span class="f">tick</span>(dt: <span class="n">number</span>) {</span><span class="ln" data-n="3">  <span class="k">for</span> (<span class="k">const</span> kart <span class="k">of</span> race.karts) {</span><span class="ln" data-n="4">    kart.<span class="f">steer</span>(input.<span class="f">of</span>(kart.player))</span><span class="ln" data-n="5">    kart.<span class="f">update</span>(dt, track.<span class="f">surfaceAt</span>(kart.pos))</span><span class="ln" data-n="6">  }</span><span class="ln" data-n="7">  physics.<span class="f">step</span>(dt)</span><span class="ln" data-n="8">  net.<span class="f">broadcast</span>(race.<span class="f">snapshot</span>())</span><span class="ln" data-n="9">}</span></pre><div class="shot"><img src="shots/kart/02-race-corner.jpg" alt="Kart racer mid-race, taking a corner" loading="lazy" decoding="async"><span class="lab">Kart racer<em>Personal project</em></span></div></div>
+        <div class="shade"></div>
         <div class="cap2"><p>Six roles since 2023. Each one taught me what works, and all of it goes into how I build.</p><a class="cta light" href="#work">See the work <i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
       </div>
     </div>
@@ -493,6 +546,38 @@ show(0, false);
 // ---- navigation: work menu, active section, sliding highlight
 $('#menu').innerHTML = D.work.map((w, i) => `<button type="button" data-i="${i}">${w.name}<span>${w.when}</span></button>`).join('');
 let lenis = null;
+// growing section: wall of screenshots, and a version switch (prototype only)
+{
+  const cols = [
+    ['kart/02-race-corner', 'merry/03-reading-animation', 'feedback/02-ai-drafted-reply', 'crash/03-3d-world'],
+    ['shapemint/03-ai-design-preview', 'trip/02-plan-day-map', 'broadcast/03-insights-by-hook', 'drift/06-dashboard'],
+    ['gamenight/03-tv-reverse-results', 'analytics/02-onboarding-funnel', 'video/05-trip-promo-luminous', 'zschool/01-hero'],
+    ['trip/05-group-arrival-globe', 'crash/05-quiz-boss-battle', 'kart/04-split-screen-4p', 'workflow/02-definition-of-done'],
+    ['drift/03-store-builder', 'merry/05-report', 'shapemint/04-3d-viewer-print-quotes', 'gamenight/02-tv-lobby-qr'],
+    ['feedback/01-unified-queue', 'canvas/03-progress-tracking', 'trip/06-tiktok-to-places', 'broadcast/01-workflow-schedule']
+  ];
+  const tile = f => `<div class="wt"><img src="shots/${f}.jpg" alt="" loading="lazy" decoding="async"></div>`;
+  // each column runs twice so it always covers the screen while it drifts
+  document.getElementById('wall').innerHTML = cols.map(c => `<div class="wc">${c.concat(c).map(tile).join('')}</div>`).join('');
+  const n = new Set([...D.work.flatMap(w => w.projects), ...D.personal].map(p => p.sk || p.t)).size;
+  if (n) document.getElementById('wnum').textContent = n;
+
+  const pick = v => {
+    document.body.dataset.grow = v;
+    $$('.gswitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    try { localStorage.setItem('pf-grow', v); } catch (e) {}
+  };
+  let v0 = new URLSearchParams(location.search).get('grow');
+  try { v0 = v0 || localStorage.getItem('pf-grow'); } catch (e) {}
+  pick(v0 === 'code' ? 'code' : 'wall');
+  $$('.gswitch button').forEach(b => b.addEventListener('click', () => {
+    const top = document.querySelector('.state').getBoundingClientRect().bottom + scrollY;
+    pick(b.dataset.v);
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    if (lenis) lenis.scrollTo(top, { immediate: true }); else scrollTo(0, top);
+  }));
+}
+
 const goTo = el => lenis ? lenis.scrollTo(el, { offset: -20, duration: 1.3 }) : el.scrollIntoView({ behavior: Kit.reduce.matches ? 'auto' : 'smooth' });
 $('#menu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -557,7 +642,7 @@ let sx = null;
 track.addEventListener('pointerdown', e => { sx = e.clientX; });
 addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(si + (dx < 0 ? 1 : -1)); });
 
-const areas = [['', '.hero'], ['', '.state'], ['', '#grow'], ['', '.intro'], ['work', '#work'], ['work', '#journey'], ['personal', '#personal'], ['school', '#school'], ['contact', '#contact']];
+const areas = [['', '.hero'], ['', '.state'], ['', '#grow'], ['', '#growc'], ['', '.intro'], ['work', '#work'], ['work', '#journey'], ['personal', '#personal'], ['school', '#school'], ['contact', '#contact']];
 let current = null;
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { current = e.target.dataset.nav; mark(current); }
@@ -600,11 +685,43 @@ if (window.gsap) {
     });
     $$('.sh h2').forEach(el => gsap.from(el, { yPercent: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
 
-    // media grows to full screen
-    gsap.timeline({ scrollTrigger: { trigger: '#grow', start: 'top top', end: 'bottom bottom', scrub: true } })
-      .to('#media', { width: '100vw', height: '100vh', borderRadius: 0, ease: 'none' })
-      .to('#media [data-photo]', { scale: 1.08, ease: 'none' }, 0)
-      .from('.cap2', { opacity: 0, y: 30, ease: 'none', duration: .3 }, .7);
+    // 1 · wall of real work: screenshots fly in and tile the screen
+    {
+      const tiles = $$('#wall .wt');
+      const R = gsap.utils.random;
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '#grow', start: 'top top', end: 'bottom bottom', scrub: true } });
+      tl.from(tiles, { x: () => R(-500, 500), y: () => R(300, 900), rotation: () => R(-28, 28), scale: .55, opacity: 0, ease: 'power2.out', duration: .5, stagger: { each: .012, from: 'random' } }, 0)
+        .fromTo('#wall .wc:nth-child(odd)', { yPercent: 0 }, { yPercent: -14, ease: 'none', duration: 1.1 }, 0)
+        .fromTo('#wall .wc:nth-child(even)', { yPercent: -4 }, { yPercent: 8, ease: 'none', duration: 1.1 }, 0)
+        .fromTo('#wall', { scale: .92 }, { scale: 1.08, ease: 'none', duration: 1.1 }, 0)
+        .to('#grow .wshade', { opacity: 1, ease: 'none', duration: .25 }, .62)
+        .to('#grow .wcount', { opacity: 1, ease: 'none', duration: .2 }, .7)
+        .from('#grow .cap2', { opacity: 0, y: 30, ease: 'none', duration: .25 }, .75);
+    }
+
+    // 3 · code becomes product: lines type in, then the window turns into the shipped screen
+    {
+      const panes = $$('#ed .pane'), tabs = $$('#ed .tab'), steps = $$('.cstep span');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '#growc', start: 'top top', end: 'bottom bottom', scrub: true } });
+      gsap.set(steps, { color: 'var(--mut)' }); gsap.set([panes[0], tabs[0]], { opacity: 1 });
+      panes.forEach((p, i) => {
+        const at = i * 1;
+        if (i) tl.to(panes[i - 1], { opacity: 0, duration: .08 }, at).to(p, { opacity: 1, duration: .08 }, at)
+                 .to(tabs[i - 1], { opacity: 0, duration: .08 }, at).to(tabs[i], { opacity: 1, duration: .08 }, at)
+                 .to(steps[i - 1], { color: 'var(--mut)', duration: .08 }, at);
+        tl.to(steps[i], { color: 'var(--ink)', duration: .08 }, at)
+          .to(p.querySelectorAll('.ln'), { clipPath: 'inset(0 0% 0 0)', ease: 'none', duration: .05, stagger: .05 }, at + .05)
+          .to(p.querySelector('.shot'), { clipPath: 'inset(0% 0 0 0)', ease: 'power2.inOut', duration: .25 }, at + .62)
+          .to(p.querySelector('.lab'), { opacity: 1, duration: .08 }, at + .82);
+      });
+      const end = panes.length;
+      tl.to('#ed', { width: '100vw', height: '100svh', borderRadius: 0, ease: 'power1.inOut', duration: .6 }, end)
+        .to('.cstep', { opacity: 0, duration: .2 }, end)
+        .to(panes[end - 1].querySelector('.lab'), { opacity: 0, duration: .1 }, end + .3)
+        .to('#ed .bar', { yPercent: -100, duration: .3 }, end)
+        .to('#ed .shade', { opacity: 1, duration: .3 }, end + .3)
+        .to('#ed .cap2', { opacity: 1, duration: .3 }, end + .45);
+    }
 
     // word-by-word blur reveal (React Bits ScrollReveal)
     const words = new SplitText('#lead', { type: 'words' });
