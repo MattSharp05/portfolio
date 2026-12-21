@@ -6,8 +6,8 @@ const sans = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-serif' });
 const hand = Kalam({ subsets: ['latin'], weight: ['300', '400'], variable: '--font-hand' });
 
-const title = 'Matthew Sharp · Product Engineer';
-const description = 'Matthew Sharp is a product engineer in Tampa, FL. He builds products and solves complex problems with AI, from the first client call to launch.';
+const title = 'Matthew Sharp · Software Engineer';
+const description = 'Matthew Sharp is a software engineer in Tampa, FL. He builds products and solves complex problems with AI, from the first client call to launch.';
 
 export const metadata: Metadata = {
   title,

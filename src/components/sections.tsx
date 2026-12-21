@@ -31,7 +31,7 @@ export function Hero() {
   return (
     <div className="hero wrap">
       <div className="hero-top">
-        <h1>Matthew Sharp is a product engineer in Tampa, FL. <span>He builds products and solves complex problems with AI, from the first client call to launch.</span></h1>
+        <h1>Matthew Sharp is a software engineer in Tampa, FL. <span>He builds products and solves complex problems with AI, from the first client call to launch.</span></h1>
         <span className="yr">Portfolio © 2026</span>
       </div>
       <div className="stack" id="stack">

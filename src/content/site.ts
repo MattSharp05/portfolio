@@ -28,7 +28,7 @@ export const PF: Site = {
   name: 'Matthew Sharp',
   first: 'Matthew',
   last: 'Sharp',
-  role: 'Product Engineer',
+  role: 'Software Engineer',
   line: 'I build products and solve complex problems with AI, from the first client call to launch.',
   // The theme of the site: how and why Matthew adds value. Shown under the intro.
   value: [
