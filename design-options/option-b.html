@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option B · Engineer</title>
+<meta name="claude:search" content="Design option B for a personal portfolio: a dark, technical site with a typing terminal hero, tilted screenshot rows that flatten on scroll, a tracing-beam school story, a work timeline with sticky company labels and swapping screenshots, and a bento grid of personal projects with spotlight hover. Placeholder images throughout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/kit.css">
+<style>
+:root{--bg:#0a0a0b;--ink:#ededed;--mut:#8b8b93;--line:rgba(255,255,255,.09);--ac:#d6f591;--card:#121214;--pad:clamp(16px,3vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+html{scroll-padding-top:120px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:0}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+.win{--mk-bg:#17171a;--mk-fg:#ededed;--mk-line:rgba(255,255,255,.08);--mk-ac:#d6f591;--mk-ac2:#7c9cff}
+.mk-chart u,.b.r{color:#0a0a0b}
+.b.r i{background:rgba(0,0,0,.35)!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(60vw 40vw at 85% -10%,rgba(214,245,145,.08),transparent 60%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 120px;mask-image:linear-gradient(#000,transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,10,11,.7);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
+header nav{display:flex;gap:4px}
+header nav a{text-decoration:none;color:var(--mut);padding:10px 12px;border-radius:8px;transition:color .2s,background .2s}
+header nav a:hover,header nav a:focus-visible{color:var(--ink);background:var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ac);color:#0a0a0b;text-decoration:none;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:14vh 6vh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.status{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px rgba(214,245,145,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(214,245,145,0)}}
+.hero h1{grid-column:1/span 7;margin:0;font-weight:600;font-size:clamp(72px,12.5vw,190px);line-height:.86;letter-spacing:-.065em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .l2{color:transparent;-webkit-text-stroke:1.5px rgba(237,237,237,.55)}
+.term{grid-column:8/span 5;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term pre{margin:0;padding:18px;min-height:230px;white-space:pre-wrap;color:var(--mut);line-height:1.7}
+.term pre .p{color:var(--ac)}.term pre .o{color:var(--ink)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--ac);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .sub{grid-column:1/span 6;font-size:clamp(18px,1.6vw,22px);color:var(--mut);margin:0;line-height:1.4}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .acts{grid-column:8/span 5;display:flex;gap:10px;flex-wrap:wrap}
+
+/* tilted screenshot rows */
+.para{height:125vh;position:relative;perspective:1200px;overflow:hidden;margin-top:4vh}
+.para .rig{transform-style:preserve-3d;transform:rotateX(28deg) rotateZ(-8deg) translateY(-10%);transform-origin:50% 0}
+.para .row{display:flex;gap:24px;margin-bottom:24px;width:max-content}
+.para .row>div{width:min(460px,70vw);aspect-ratio:16/10;flex:none}
+
+/* sections */
+section{padding-block:14vh}
+.kick{display:flex;align-items:center;gap:12px;color:var(--ac);margin-bottom:20px}
+.kick::after{content:"";height:1px;width:60px;background:var(--ac);opacity:.5}
+h2{font-size:clamp(40px,5vw,76px);font-weight:600;letter-spacing:-.05em;line-height:.95;margin:0 0 20px}
+h2 .dim{color:var(--mut)}
+.lead{font-size:clamp(22px,2.4vw,34px);line-height:1.25;letter-spacing:-.025em;max-width:980px;margin:0}
+
+.tools{overflow:hidden;border-block:1px solid var(--line);margin-top:10vh;padding-block:18px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tools div{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite;color:var(--mut)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* school tracing beam */
+.trace{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 24px}
+.beam{position:relative}
+.beam svg{position:absolute;left:20px;top:0;height:100%;width:20px;overflow:visible}
+.beam .bg{stroke:var(--line);stroke-width:2;fill:none}
+.beam .fg{stroke:var(--ac);stroke-width:2;fill:none}
+.beam .dot{position:sticky;top:45vh;left:12px;width:18px;height:18px;border-radius:50%;border:1px solid var(--ac);background:var(--bg);display:block;margin-left:21px;box-shadow:0 0 20px rgba(214,245,145,.5)}
+.tblock{padding-bottom:10vh}
+.tblock h3{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:0 0 6px}
+.tblock p{color:var(--mut);max-width:620px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.photos [data-photo]{aspect-ratio:4/5;border-radius:12px;border:1px solid var(--line)}
+.list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line);max-width:720px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list li span{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:"Geist Mono",monospace;font-size:12px;padding:5px 10px;border-radius:6px;background:var(--line);color:var(--ink)}
+
+/* work */
+.subnav{position:sticky;top:64px;z-index:40;background:rgba(10,10,11,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-bottom:6vh}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+.subnav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:8px;border:1px solid transparent;transition:all .3s}
+.subnav a.on{color:var(--ink);border-color:var(--line);background:var(--card)}
+.subnav a.on::before{content:"● ";color:var(--ac)}
+.tl{position:relative}
+.tl-line{position:absolute;left:calc(var(--pad) + 229px);top:0;bottom:0;width:2px;background:var(--line)}
+.tl-fill{position:absolute;inset:0 0 auto;height:100%;background:linear-gradient(var(--ac),#7c9cff);transform-origin:0 0;transform:scaleY(0)}
+.co{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 60px;padding-bottom:16vh;position:relative}
+.co .side{position:sticky;top:150px;align-self:start}
+.co .side h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.04em;margin:0;line-height:1}
+.co .side .mono{color:var(--mut);display:block;margin-top:8px}
+.co .side::after{content:"";position:absolute;right:-40px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.co .intro{font-size:clamp(19px,1.7vw,23px);line-height:1.4;letter-spacing:-.01em;margin:0 0 18px;max-width:720px}
+.reveal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:6vh}
+.steps .st{min-height:58vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.steps .st.on{opacity:1}
+.steps .st h4{font-size:30px;font-weight:600;letter-spacing:-.035em;margin:8px 0 10px}
+.steps .st p{color:var(--mut);margin:0 0 14px}
+.stage{position:sticky;top:22vh;height:56vh;align-self:start;border-radius:16px;border:1px solid var(--line);background:radial-gradient(circle at 70% 20%,rgba(214,245,145,.12),transparent 60%),var(--card);padding:5%}
+.stage>div{position:absolute;inset:6%;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.stage>div.on{opacity:1;transform:none}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:5vh}
+.mini a{text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);transition:border-color .3s,transform .5s cubic-bezier(.16,1,.3,1)}
+.mini a:hover{border-color:rgba(214,245,145,.5);transform:translateY(-4px)}
+.mini .shot{aspect-ratio:16/10;margin-bottom:14px}
+.mini h4{margin:0 0 4px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.mini p{margin:0;color:var(--mut);font-size:14px}
+.note{border:1px dashed var(--line);border-radius:14px;padding:28px;color:var(--mut);margin-top:24px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(260px,auto);gap:14px;margin-top:6vh}
+.tile{position:relative;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden;text-decoration:none;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(214,245,145,.14),transparent 45%)}
+.tile:hover::before{opacity:1}
+.tile .shot{flex:1;min-height:150px}
+.tile h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.tile p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.tile .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-end}
+.t-big{grid-column:span 2;grid-row:span 2}
+.t-big h3{font-size:30px;letter-spacing:-.035em}
+.t-wide{grid-column:span 2}
+
+footer{border-top:1px solid var(--line);padding-block:14vh 40px}
+footer h2{font-size:clamp(56px,10vw,160px);letter-spacing:-.06em;margin:0 0 4vh}
+footer h2 a{text-decoration:none;background:linear-gradient(var(--ac),var(--ac)) 0 92%/0 6px no-repeat;transition:background-size .7s cubic-bezier(.76,0,.24,1)}
+footer h2 a:hover{background-size:100% 6px}
+.fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mut);margin-top:10vh}
+.fgrid a{text-decoration:none;margin-right:18px}
+.fgrid a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .hero h1,.term,.hero .sub,.hero .acts{grid-column:1/-1}
+  .para{height:90vh}
+  .tl-line,.co .side::after{display:none}
+  .co{grid-template-columns:minmax(0,1fr)}.co .side{position:relative;top:auto;margin-bottom:20px}
+  .reveal{grid-template-columns:minmax(0,1fr)}.stage{display:none}.steps .st{min-height:0;opacity:1;padding-block:20px}
+  .steps .st .m{display:block!important;aspect-ratio:16/10;margin-bottom:12px}
+  .mini{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:minmax(0,1fr)}.t-big,.t-wide{grid-column:auto;grid-row:auto}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trace{grid-template-columns:30px minmax(0,1fr);gap:0 12px}.beam svg{left:4px}.beam .dot{margin-left:5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .status b,.caret,.tools div{animation:none}
+  .para{height:auto;perspective:none}.para .rig{transform:none}
+  .steps .st{opacity:1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#top" class="mono" style="text-decoration:none">matt.sharp <span style="color:var(--mut)">~/portfolio</span></a>
+  <nav class="mono" aria-label="Sections"><a href="#school">school</a><a href="#work">work</a><a href="#personal">personal</a><a href="#contact">contact</a></nav>
+  <a class="btn" href="#contact">Resume ↗</a>
+</div></header>
+
+<main id="top">
+  <div class="hero wrap">
+    <span class="status mono"><b></b>Open to work · Product and AI engineering roles</span>
+    <h1 aria-label="Matt Sharp"><span class="l"><span class="ln">Matt</span></span><span class="l l2"><span class="ln">Sharp</span></span></h1>
+    <div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><pre class="mono" id="term"></pre></div>
+    <p class="sub"><b>Product-minded AI engineer.</b> I scope, test and build AI products: four teams so far, plus six apps and games of my own.</p>
+    <div class="acts"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="https://github.com/mattsharp05">GitHub ↗</a></div>
+  </div>
+
+  <div class="para" id="para" aria-hidden="true"><div class="rig" id="rig"></div></div>
+
+  <section class="wrap">
+    <div class="kick mono">about</div>
+    <p class="lead" id="lead">I sit between product and engineering. I write the scope, build the thing with AI in the loop, and test it until it holds up with real users. The work section shows it at a startup; the personal section shows what I build when nobody is asking.</p>
+    <div class="tools mono" aria-label="Tools"><div id="tools"></div></div>
+  </section>
+
+  <section id="school" class="wrap">
+    <div class="kick mono">school</div>
+    <h2>Where it started. <span class="dim">Studies, internships, clubs.</span></h2>
+    <div class="trace" style="margin-top:8vh">
+      <div class="beam" aria-hidden="true"><svg id="bsvg" preserveAspectRatio="none"><path class="bg" id="bbg"/><path class="fg" id="bfg" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg><span class="dot"></span></div>
+      <div id="sch"></div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-bottom:0">
+    <div class="wrap"><div class="kick mono">work</div><h2>Most recent first. <span class="dim">Each company, then what I shipped there.</span></h2></div>
+  </section>
+  <nav class="subnav mono" aria-label="Employers"><div class="wrap" id="subnav"></div></nav>
+  <div class="tl wrap" id="tl"><div class="tl-line"><div class="tl-fill" id="tlfill"></div></div></div>
+
+  <section id="personal" class="wrap">
+    <div class="kick mono">personal</div>
+    <h2>Built on my own time. <span class="dim">Where the AI engineering shows.</span></h2>
+    <div class="bento" id="bento"></div>
+  </section>
+</main>
+
+<footer id="contact" class="wrap">
+  <div class="kick mono">contact</div>
+  <h2><a href="#">Say hello ↗</a></h2>
+  <p class="lead" style="color:var(--mut)">Looking for product and AI engineering roles. Email is fastest; the resume has the full history.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#">hello@yourdomain.com</a><a class="btn ghost" href="#">Download resume</a></div>
+  <div class="fgrid mono"><span>© 2026 Matt Sharp</span><span><a href="https://github.com/mattsharp05">github</a><a href="#">linkedin</a><a href="index.html">← all options</a><a href="option-a.html">option a</a><a href="option-c.html">option c</a></span></div>
+</footer>
+
+<script src="shared/data.js"></script>
+<script src="shared/kit.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+{
+const D = window.PF, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const tags = a => `<div class="tags">${a.map(t => `<span>${t}</span>`).join('')}</div>`;
+
+// tilted screenshot rows: every project mock
+const all = [...D.work.flatMap(w => w.projects), ...D.personal];
+const row = k => `<div class="row">${[...all, ...all].slice(k * 3, k * 3 + 7).map(p => `<div data-mock="${p.mock}"></div>`).join('')}</div>`;
+$('#rig').innerHTML = row(0) + row(1) + row(2);
+
+$('#tools').innerHTML = Array(2).fill(['TypeScript', 'React', 'Next.js', 'Python', 'Claude Code', 'Agents', 'Evals', 'Figma', 'Product specs', 'QA'].map(t => `<span>${t}</span>`).join('')).join('');
+
+const S = D.school;
+$('#sch').innerHTML = `
+  <div class="tblock"><span class="mono" style="color:var(--ac)">${S.years}</span><h3>${S.degree}</h3><p>${S.uni}. ${S.studied}</p>
+    <div class="photos">${S.photos.map((p, i) => `<div data-photo="${p}" data-tone="${['warm', 'dusk', 'green'][i]}"></div>`).join('')}</div></div>
+  <div class="tblock"><span class="mono" style="color:var(--ac)">internships</span><h3>Getting a first look at real work</h3>
+    <ul class="list">${S.internships.map(x => `<li>${x.t}<span>${x.d}</span></li>`).join('')}</ul></div>
+  <div class="tblock" style="padding-bottom:0"><span class="mono" style="color:var(--ac)">clubs</span><h3>Outside the classroom</h3><p>A line on what the clubs gave you that classes did not.</p>${tags(S.clubs)}</div>`;
+
+$('#subnav').innerHTML = D.work.map(w => `<a href="#co-${w.id}" data-id="${w.id}">${w.name}</a>`).join('');
+
+$('#tl').insertAdjacentHTML('beforeend', D.work.map((w, wi) => {
+  let body;
+  if (wi === 0) {
+    body = `<div class="reveal"><div class="steps">${w.projects.map((p, i) => `<div class="st${i ? '' : ' on'}" data-i="${i}">
+      <div class="m" data-mock="${p.mock}" style="display:none"></div>
+      <span class="mono" style="color:var(--mut)">${String(i + 1).padStart(2, '0')} · ${p.tags.join(' · ')}</span><h4>${p.t}</h4><p>${p.d}</p></div>`).join('')}</div>
+      <div class="stage" aria-hidden="true">${w.projects.map((p, i) => `<div class="${i ? '' : 'on'}" data-mock="${p.mock}"></div>`).join('')}</div></div>`;
+  } else if (w.projects.length) {
+    body = `<div class="mini">${w.projects.map(p => `<a href="#"><div class="shot" data-mock="${p.mock}"></div><h4>${p.t}</h4><p>${p.d}</p></a>`).join('')}</div>`;
+  } else body = `<div class="note mono">// projects at ${w.name} land here as they ship</div>`;
+  return `<article class="co" id="co-${w.id}" data-id="${w.id}"><div class="side"><h3>${w.name}</h3><span class="mono">${w.when}<br>${w.role}</span></div>
+    <div><p class="intro">${w.blurb}</p>${tags(w.duties)}${body}</div></article>`;
+}).join(''));
+
+$('#bento').innerHTML = D.personal.map((p, i) => `<a href="#" class="tile ${i === 0 ? 't-big' : (i === 3 || i === 6) ? 't-wide' : ''}">
+  <div class="shot" data-mock="${p.mock}"></div><div class="hd"><div><h3>${p.t}</h3><p>${p.d}</p></div></div>${tags(p.tags)}</a>`).join('');
+
+Kit.fill();
+
+// spotlight hover on bento tiles
+$$('.tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+// terminal typing
+const lines = [['$ ', 'whoami'], ['', 'product-minded AI engineer'], ['$ ', 'ls work/'], ['', D.work.map(w => w.id).join('  ')], ['$ ', 'ls personal/'], ['', D.personal.map(p => p.t.toLowerCase().replace(/ /g, '-')).join('  ')], ['$ ', '']];
+const term = $('#term');
+const draw = (n, part) => {
+  term.innerHTML = lines.slice(0, n).map(([p, t]) => p ? `<span class="p">${p}</span><span class="o">${t}</span>` : t).join('\n') +
+    (part != null ? (n ? '\n' : '') + (lines[n][0] ? `<span class="p">${lines[n][0]}</span><span class="o">${part}</span>` : part) : '') + '<span class="caret"></span>';
+};
+if (Kit.reduce.matches) draw(lines.length);
+else {
+  let n = 0, c = 0;
+  const step = () => {
+    if (n >= lines.length) return;
+    const [p, t] = lines[n];
+    if (c <= t.length) { draw(n, t.slice(0, c)); c++; setTimeout(step, p ? 55 : 6); }
+    else { n++; c = 0; setTimeout(step, lines[n - 1][0] ? 250 : 400); }
+  };
+  setTimeout(step, 900);
+}
+
+// sub-nav scroll spy
+const cos = $$('.co'), links = $$('#subnav a');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.id === e.target.dataset.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+cos.forEach(c => spy.observe(c));
+
+// sticky screenshot swap for the first company
+const steps = $$('.st'), stage = $$('.stage > div');
+const stepObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.i; steps.forEach((s, j) => s.classList.toggle('on', i === j)); stage.forEach((s, j) => s.classList.toggle('on', i === j)); } }), { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach(s => stepObs.observe(s));
+
+// tracing beam path sized to its column
+const bsvg = $('#bsvg');
+function sizeBeam() {
+  const h = bsvg.parentElement.offsetHeight;
+  bsvg.setAttribute('viewBox', `0 0 20 ${h}`);
+  const d = `M1 0 V${h * .15} l18 24 V${h * .7} l-18 24 V${h}`;
+  $('#bbg').setAttribute('d', d); $('#bfg').setAttribute('d', d);
+}
+sizeBeam();
+if (Kit.reduce.matches || !window.gsap) $('#bfg').style.strokeDashoffset = 0;
+
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  Kit.smooth();
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.hero .ln', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .1 });
+    gsap.from('.status, .term, .hero .sub, .hero .acts', { y: 24, opacity: 0, filter: 'blur(8px)', duration: 1.1, ease: 'power3.out', stagger: .08, delay: .35 });
+
+    // screenshot rows flatten and slide (Aceternity hero parallax)
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#para', start: 'top 80%', end: 'bottom top', scrub: 1 } });
+    tl.fromTo('#rig', { rotateX: 28, rotateZ: -8, yPercent: -10, opacity: .35 }, { rotateX: 0, rotateZ: 0, yPercent: 8, opacity: 1, ease: 'none' })
+      .fromTo('#rig .row:nth-child(odd)', { x: 0 }, { x: -500, ease: 'none' }, 0)
+      .fromTo('#rig .row:nth-child(2)', { x: -600 }, { x: 0, ease: 'none' }, 0);
+
+    const w = new SplitText('#lead', { type: 'words' });
+    gsap.fromTo(w.words, { opacity: .15, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', stagger: .05, ease: 'none', scrollTrigger: { trigger: '#lead', start: 'top 80%', end: 'bottom 50%', scrub: true } });
+
+    $$('h2').forEach(h => { const s = new SplitText(h, { type: 'lines', mask: 'lines' }); gsap.from(s.lines, { yPercent: 100, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 85%' } }); });
+
+    // beam draws with scroll
+    gsap.to('#bfg', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.trace', start: 'top 60%', end: 'bottom 60%', scrub: true } });
+    $$('.tblock').forEach(b => gsap.from(b.children, { y: 30, opacity: 0, filter: 'blur(6px)', stagger: .06, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 75%' } }));
+    gsap.from('.photos > div', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.photos', start: 'top 80%' } });
+
+    // work timeline fill
+    gsap.to('#tlfill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 50%', end: 'bottom 50%', scrub: true } });
+    $$('.mini a').forEach((a, i) => gsap.from(a, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 2) * .08, scrollTrigger: { trigger: a, start: 'top 90%' } }));
+
+    gsap.from('.tile', { y: 50, opacity: 0, filter: 'blur(8px)', duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '#bento', start: 'top 80%' } });
+  });
+  addEventListener('resize', sizeBeam);
+}
+}
+</script>
+</body>
+</html>

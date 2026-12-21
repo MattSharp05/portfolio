@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · 3 design directions</title>
+<meta name="claude:search" content="A chooser page for three portfolio website design directions, Studio, Engineer and Chapters, each a working scroll-animated prototype, with the research each one is built from: a studio template teardown, recruiter advice and UI component libraries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Schibsted+Grotesk:wght@400;500;600&family=Geist:wght@500;600&family=Geist+Mono&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/kit.css">
+<style>
+:root{--bg:#f4f4f2;--ink:#0d0d0d;--mut:#62625e;--line:rgba(13,13,13,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
+header{padding-block:9vh 6vh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+h1{grid-column:1/span 8;font-size:clamp(44px,6.4vw,96px);font-weight:500;letter-spacing:-.055em;line-height:.95;margin:0}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;color:#2176ff}
+header p{grid-column:9/span 4;margin:0;color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.opt{display:flex;flex-direction:column;text-decoration:none;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.opt:hover,.opt:focus-visible{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.opt:focus-visible{outline:2px solid #2176ff;outline-offset:3px}
+.pv{aspect-ratio:4/3;position:relative;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.pv .t{font-size:clamp(36px,4vw,58px);line-height:.85;letter-spacing:-.06em;margin:0}
+.pv .s{position:absolute;right:-8%;bottom:-10%;width:62%;aspect-ratio:16/10;transform:rotate(-6deg)}
+.a .pv{background:#edf5fc}.a .t{font-weight:600}.a .t em{font-family:"Instrument Serif",serif;font-weight:400;color:#2176ff;font-style:italic}
+.b .pv{background:#0a0a0b;color:#ededed}.b .t{font-family:Geist,sans-serif;font-weight:600}.b .t span{color:transparent;-webkit-text-stroke:1px rgba(237,237,237,.6)}
+.b .win{--mk-bg:#17171a;--mk-fg:#ededed;--mk-line:rgba(255,255,255,.08);--mk-ac:#d6f591;--mk-ac2:#7c9cff}
+.c .pv{background:#0e0e0e;color:#f2f1ee}.c .t{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.07em}.c .t b{color:#ff5f00}
+.c .win{--mk-bg:#1a1a1a;--mk-fg:#f2f1ee;--mk-line:rgba(255,255,255,.09);--mk-ac:#ff5f00;--mk-ac2:#3b5bff}
+.lab{font:500 12px "Geist Mono",monospace;opacity:.7}
+.body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.body p{margin:0;color:var(--mut)}
+.body ul{margin:0;padding:0 0 0 18px;font-size:14px;color:#2b2b28}
+.body ul li{margin-bottom:4px}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:500;padding-top:8px}
+section{padding-block:12vh 6vh}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(32px,3.4vw,52px);font-weight:500;letter-spacing:-.045em;margin:0;line-height:1}
+.sh p{margin:0;color:var(--mut);max-width:420px;font-size:14px}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.find h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
+.find ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.find li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.find li b{font-weight:600}
+.find li span{color:var(--mut)}
+.map{width:100%;border-collapse:collapse;font-size:15px}
+.map th,.map td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{font-weight:500;color:var(--mut);font-size:13px}
+.map td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+footer{padding-block:8vh;color:var(--mut);font-size:14px}
+@media (max-width:900px){h1,header p{grid-column:1/-1}.opts,.find{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:500}.stack td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Three directions for <em>your</em> portfolio.</h1>
+    <p>Each one is a working prototype with the same placeholder content, so you are comparing design and motion only. Scroll through all three on a laptop; they also work on a phone.</p>
+  </header>
+
+  <div class="opts">
+    <a class="opt a" href="option-a.html">
+      <div class="pv"><span class="lab">Option A</span><p class="t">Matt <em>Sharp.</em></p><div class="s" data-mock="dashboard"></div></div>
+      <div class="body"><h2>Studio</h2><p>Closest to the Halden reference: light, editorial, big type with a serif accent word.</p>
+        <ul><li>Name wordmark with fanned photo cards that tilt with the mouse</li><li>A photo that grows to full screen as you scroll</li><li>Rolling number counters, tabbed work section</li><li>Career on one Gantt-style timeline, personal apps as stacking cards</li></ul>
+        <span class="go">Open option A →</span></div>
+    </a>
+    <a class="opt b" href="option-b.html">
+      <div class="pv"><span class="lab">Option B</span><p class="t">Matt<br><span>Sharp</span></p><div class="s" data-mock="workflow"></div></div>
+      <div class="body"><h2>Engineer</h2><p>Dark, precise and technical. Reads as an AI engineer before you read a word.</p>
+        <ul><li>A terminal that types out who you are</li><li>Rows of screenshots that start tilted and flatten as you scroll</li><li>Work timeline: sticky company labels, a line that fills, screenshots that swap</li><li>Personal apps in a bento grid with a glow that follows the mouse</li></ul>
+        <span class="go">Open option B →</span></div>
+    </a>
+    <a class="opt c" href="option-c.html">
+      <div class="pv"><span class="lab">Option C</span><p class="t">Chapters<b>.</b></p><div class="s" data-mock="race"></div></div>
+      <div class="body"><h2>Chapters</h2><p>Your history told as a story in three chapters: school, work, personal.</p>
+        <ul><li>Your name splits apart as your photo zooms to full screen</li><li>Graduation photo revealed through a growing circle</li><li>Work slides sideways, with company tabs that jump to each one</li><li>AI workflow diagram that lights up as you scroll, project list with hover previews</li></ul>
+        <span class="go">Open option C →</span></div>
+    </a>
+  </div>
+
+  <section>
+    <div class="sh"><h2>What the research said</h2><p>From Reddit portfolio reviews, popular GitHub portfolio repos, recruiter write-ups, and the component libraries you listed.</p></div>
+    <div class="find">
+      <div><h3>What reviewers look for</h3><ul>
+        <li><b>A clear role in the first screen.</b> <span>Name, one line on what you do, resume one click away.</span></li>
+        <li><b>3–4 deep projects beat 10 shallow ones.</b> <span>Problem, your role, decisions, what shipped, outcome.</span></li>
+        <li><b>"I", not "we".</b> <span>Say exactly what you owned on team projects.</span></li>
+        <li><b>Proof of work for AI roles.</b> <span>Real users, how you tested or evaluated it, the tradeoffs.</span></li></ul></div>
+      <div><h3>What annoys them</h3><ul>
+        <li><b>Long loaders and forced intros.</b> <span>None of the three has a loader.</span></li>
+        <li><b>Scroll-jacking you must sit through.</b> <span>Every pinned section has a skip: nav links, tabs.</span></li>
+        <li><b>Broken on phones.</b> <span>Pinned and sideways effects turn into plain stacks on small screens.</span></li>
+        <li><b>The generic template look.</b> <span>One accent colour, real type pairing, your own photos.</span></li></ul></div>
+      <div><h3>How it is built</h3><ul>
+        <li><b>GSAP + ScrollTrigger + SplitText.</b> <span>Now 100% free; the standard for scroll motion.</span></li>
+        <li><b>Lenis smooth scroll.</b> <span>Mouse only; off on touch and for reduced motion.</span></li>
+        <li><b>Reduced motion respected.</b> <span>Everything still reads with animation off.</span></li>
+        <li><b>For the real site:</b> <span>Next.js, Tailwind, the same motion stack, deployed on Vercel.</span></li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Where each pattern comes from</h2><p>Any of these can move between options. Mixing is expected.</p></div>
+    <div class="scroll"><table class="map stack">
+      <thead><tr><th>Pattern</th><th>Source</th><th>Used in</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>Fanned cards, growing media, odometer stats, Gantt timeline, stacking cards</td><td>Hyperiux Halden template</td><td>A</td><td>Hero, intro, career overview, personal apps</td></tr>
+        <tr><td>Word-by-word blur reveal</td><td>React Bits: Scroll Reveal</td><td>A, B</td><td>About statement</td></tr>
+        <tr><td>Scroll-velocity marquee</td><td>React Bits: Scroll Velocity</td><td>A, C</td><td>Section dividers</td></tr>
+        <tr><td>Tilted screenshot rows that flatten</td><td>Aceternity: Hero Parallax</td><td>B</td><td>Showing lots of work at once</td></tr>
+        <tr><td>Tracing beam</td><td>Aceternity: Tracing Beam</td><td>B</td><td>School story</td></tr>
+        <tr><td>Sticky timeline, screenshots that swap</td><td>Aceternity: Timeline, Sticky Scroll Reveal</td><td>B</td><td>Going Merry case studies</td></tr>
+        <tr><td>Bento grid with spotlight</td><td>Magic UI, Aceternity: Bento Grid</td><td>B</td><td>Personal apps</td></tr>
+        <tr><td>Name splits, photo zooms</td><td>Codrops: Layered Zoom Scroll</td><td>C</td><td>Intro</td></tr>
+        <tr><td>Circle mask reveal</td><td>Codrops: SVG Mask Transitions</td><td>C</td><td>Graduation photo</td></tr>
+        <tr><td>Sideways pinned work chapter</td><td>GSAP horizontal scroll, 21st.dev Horizontal Feature Reveal</td><td>C</td><td>One panel per employer</td></tr>
+        <tr><td>Lighting-up workflow diagram</td><td>Magic UI: Animated Beam</td><td>C</td><td>Your AI workflow</td></tr>
+        <tr><td>Project list with cursor preview, curved footer, magnetic button</td><td>Awwwards portfolios (Henri Heymans, Dennis Snellenberg)</td><td>C</td><td>Personal list, contact</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <footer>All copy and images are placeholders. Once you pick a direction, the next step is your resume, GitHub projects and photos.</footer>
+</div>
+<script src="shared/kit.js"></script>
+<script>{Kit.fill(); new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+</body>
+</html>
