@@ -5,7 +5,7 @@
 (function () {
   const S = {
     wf: {
-      title: 'AI workflow', cap: 'How a feature goes from an idea to a merged, tested pull request: one orchestrator runs up to three Claude Code builders in parallel and keeps its memory in Notion.',
+      title: 'Software Studio', cap: 'How a feature goes from an idea to a merged, tested pull request: one orchestrator runs up to three Claude Code builders in parallel and keeps its memory in Notion.',
       nodes: [
         { id: 'idea', c: 0, r: 0, t: 'Idea', s: 'I talk it through', k: 'user' },
         { id: 'prd', c: 1, r: 0, t: 'PRD + design', s: 'written to Notion' },
@@ -43,7 +43,7 @@
       ]
     },
     video: {
-      title: 'Video studio + Broadcast', cap: 'Claude Code writes and voices each video, Whisper checks every take against the script, and Broadcast posts it and feeds the numbers back into the next idea.',
+      title: 'Video Studio + Broadcast', cap: 'Claude Code writes and voices each video, Whisper checks every take against the script, and Broadcast posts it and feeds the numbers back into the next idea.',
       nodes: [
         { id: 'br', c: 0, r: 0, t: 'Brief', s: 'topic + style', k: 'user' },
         { id: 'sc', c: 1, r: 0, t: 'Script', s: 'Claude Code', k: 'ai' },
