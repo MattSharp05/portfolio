@@ -41,7 +41,7 @@ a{color:inherit}
 const D = window.Diagrams, list = document.getElementById('list');
 const narrow = matchMedia('(max-width:760px)');
 const figs = Object.entries(D.specs).map(([id, s]) => {
-  list.insertAdjacentHTML('beforeend', `<figure class="fig" id="${id}"><header><h2>${s.title}</h2><a href="diagrams/${id}.excalidraw" download>Download .excalidraw</a></header><div class="box"></div><figcaption>${s.cap}</figcaption></figure>`);
+  list.insertAdjacentHTML('beforeend', `<figure class="fig" id="${id}"><header><h2>${s.title}</h2><a href="diagrams/${id}.excalidraw.json" download="${id}.excalidraw">Download .excalidraw</a></header><div class="box"></div><figcaption>${s.cap}</figcaption></figure>`);
   return document.getElementById(id);
 });
 function draw(f, anim) { const svg = D.render(f.querySelector('.box'), f.id, { vertical: narrow.matches }); if (anim) D.play(svg); }
