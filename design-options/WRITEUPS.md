@@ -1,0 +1,144 @@
+# Project write-ups (draft from the GitHub repos, Dec 2026)
+
+Each entry has: the short copy on the site, a longer case-study draft, what to screenshot, and what to keep off the site.
+Nothing here is final. Fix anything that is wrong, especially "My part", which only you know for sure.
+
+---
+
+## Going Merry
+
+### Customer feedback hub (internal tool)
+**Site copy:** One queue for App Store reviews, support email and in-app reports across the company's apps. Claude tags each item, translates it and drafts a reply.
+
+**Case study:**
+- **Problem:** Feedback for every app arrived in three places, in many languages, and nobody saw it all.
+- **What I built:** One normalized queue: "source-specific at the edges, unified in the middle". App Store reviews come from Apple's reviews feed, email comes in over IMAP, and in-app reports come from the support desk.
+- **AI:** Claude Haiku returns structured output checked against a schema: category, confidence, language, translation, action item, draft reply. The prompt knows Apple refund and cancel rules, knows App Store replies are public and one-shot, and guards against prompt injection.
+- **Trust model:** Each category moves from draft-only, to human approval, to auto-send. Replies go back through the channel they came from, and email keeps its threading.
+- **Stack:** React 19, TypeScript, Tailwind, Vercel functions, Supabase, Anthropic SDK.
+
+**Screenshot:** The queue and the detail drawer. Blur every real customer message.
+
+**Keep off:** The app list, the support-desk URL, real messages.
+
+**Check:** The resume and the site stat say about 50 apps, but the repo lists 21. Which number is right today?
+
+### Drift (customer-facing)
+**Site copy:** A dropshipping platform: find products, launch a store or sync to Shopify and Wix, and paid orders go to the supplier automatically.
+
+**Case study:**
+- **Scope:** I did the market and competitive research, then scoped the product and built front and back end with our designer.
+- **Features:**
+  - Live supplier catalog (CJ Dropshipping) and a trending marketplace.
+  - Four storefront themes with a design studio.
+  - Shopify and Wix sync.
+  - Stripe Billing subscriptions and Stripe Connect payouts.
+  - Price and stock monitoring, and a profit view per order.
+- **Engineering:**
+  - A Postgres job queue with leases, retries and heartbeats runs about 40 job types.
+  - Supplier payment happens in two phases and has a manual-review queue.
+  - A launch gate keeps signup off until billing, email and legal checks pass.
+  - 205 test files.
+- **Stack:** Next.js 16, React 19, TypeScript, Drizzle, Postgres (Cloud SQL), Stripe, Resend, Vercel plus a Railway worker.
+
+**Screenshot:** `public/landing/step1-3*.jpg` and `store-*.jpg` are already in the repo. Also the live site, dripshift.vercel.app.
+
+**Keep off:** The GCP service account, the Cloud SQL instance name, the cost/brand/runbook docs.
+
+**Check:** The repo has **no AI model calls**. Listing copy uses a stand-in that reformats supplier text, and "AI" appears only in the landing copy. I removed "AI-powered" from Drift's description. Was AI added somewhere else, or is it planned?
+
+### Ask Merry (customer-facing)
+**Site copy:** Upload a chat export or a screen recording and Claude writes a report on the relationship. It reads seven messaging apps.
+
+**Case study:**
+- **Input:** Parsers for WhatsApp, iMessage, Instagram, Messenger, LINE, KakaoTalk and Telegram. For screen recordings, Claude reads the video frames and returns the messages.
+- **AI:**
+  - Streams a structured JSON report, checks it, and retries once if it's malformed. Refusals and cut-off answers return a clean error.
+  - Tone setting (gentle, honest, savage) and reports in several languages.
+  - Rate limits and deadlines protect spend, and real AI cost comes from Anthropic's cost API.
+- **Privacy and paywall:**
+  - The raw chat is never stored.
+  - Paid sections are rendered on the server only after payment, so they never reach the browser.
+  - A win-back offer for people who come back later.
+- **Analytics:** I built funnel analytics and tap heatmaps drawn over page screenshots. This grew into the analytics platform.
+- **Stack:** Next.js 16, Anthropic SDK, Upstash Redis, Stripe, Resend, Vercel.
+
+**Screenshot:** `public/insights/shots/{desktop,phone}/` already has full-page shots of the landing page, the report and 17 quiz screens. These are the best ready-made images.
+
+**Keep off:**
+- Pricing, conversion and cost numbers.
+- Admin data.
+- The tracking config files: one holds what looks like a live SDK secret. It's a private repo, but consider rotating it anyway.
+
+### Analytics platform (internal tool)
+**Site copy:** Event tracking for every app: one tracking plan, onboarding funnels per app, and a live event feed.
+
+**Case study:**
+- **The AI part:** An MCP server with 9 tools (`get_setup_guide`, `create_app`, `validate_events`, `register_onboarding`, `check_events`, …) plus a Claude Code plugin. A developer says "connect analytics" and the agent adds the tracking for them.
+- **Data:** Postgres with monthly partitions and pg_cron daily rollups. One standard tracking plan covers opens, screens, onboarding, paywall, trial, purchase and refund.
+- **Tests:** About 54 checks run against an embedded Postgres.
+
+**Screenshot:** The funnel page and a terminal or Claude Code clip of "connect analytics". That clip is the strongest demo for AI-engineer roles.
+
+**Check:** Heatmaps live in Ask Merry's admin, not in this repo. I updated the copy to match.
+
+---
+
+## Gogentic.ai
+
+### Crash Course: the "accounting project" (client)
+**Site copy:** An accounting course turned into a game. The professor lays out lessons on a 2D map; students walk it in 3D and beat quiz bosses at each checkpoint.
+
+**Case study:**
+- **Map editor:** Built with React Flow. It compiles into a 3D world with Three.js / R3F, Rapier physics and a character controller.
+- **Game layer:** Quiz boss battles, XP, levels and badges.
+- **AI (OpenAI):**
+  - A tutor chat that reads the course PDFs.
+  - Lecture videos are transcribed after the audio is pulled out in the browser with ffmpeg.wasm, which keeps files under the upload limit.
+  - Quizzes are generated from course material or parsed from past exams, with JSON checks and a retry.
+
+**Keep off:** The professor's name (it's used for the tutor persona) unless they agree.
+
+**Check:** Is this also the "B2B game"? If not, which repo is the B2B game, and which are the websites (maybe zschool_PBG_website)?
+
+### ShapeMint (Launchpad, now CTO)
+**Site copy:** Turn a prompt or a photo into a 3D model, then order a real print from manufacturing partners.
+
+**Case study:**
+- **Pipeline:** fal.ai image edit (4 variations to pick from), then a Meshy mesh, then headless Blender on Modal to repair, hollow and scale it, then vendor quotes, Stripe checkout and fulfilment webhooks.
+- **Vendors:** Slant3D, Shapeways, Treatstock, CraftCloud and Sculpteo behind one quote, and one cart can split across vendors.
+- **Prompts:** Written for printability: solid base, no thin overhangs, one connected piece.
+- **Stack:** React, TypeScript, Vite, R3F, Supabase (about 51 edge functions), Modal, Stripe.
+- **Size:** About 47k lines.
+
+**Screenshot:** The hero and showcase PNGs in `frontend/public/images/landing/`, plus the live viewer at shapemint.dev.
+
+**⚠ Urgent:** `frontend/scripts/create-user-prod.ts` has a hardcoded Supabase **service_role** key. `create-user.ts` and `auth-test-payloads.txt` hold more keys. The repo is public, so rotate those keys in Supabase now, then remove them from the code. They stay in git history, so rotating is what actually fixes it.
+
+---
+
+## Personal projects
+
+| Project | Site copy | Best visuals | Watch out |
+|---|---|---|---|
+| **AI workflow** | The Claude Code plugin I ship everything with: a Notion ticket becomes a tested, reviewed, merged pull request. | Make one: a diagram of the stages, or a clip of a run page in Notion | Personal Notion page names |
+| **Kart racer** | A browser kart racer with online multiplayer, split-screen, and phones as controllers. Live: kart-racer-alpha.vercel.app | Fresh captures of the original tracks (canopy, frostpeak, neon harbour), split-screen, the phone controller | **Don't show or mention MK8 Mode** or any `mk8-*` image. Item names copy Mario Kart (shell, banana, star), so show tracks and racers, not items. Call it an "arcade kart racer". |
+| **Trip** | An iPhone trip planner: every booking in one wallet, a map-first itinerary, and events on your dates. | `video-editor/projects/trip-social-01/refs/app/*.png` (real app screens) | Supabase project ref and Expo ID in CLAUDE.md |
+| **Game night** | Still a placeholder | — | Which repo is it? I couldn't find it |
+| **Broadcast** | My own system that schedules, posts and measures short videos across social accounts. | `tests/e2e/canvas.visual.spec.ts-snapshots/canvas-busy-*.png` | Decide whether to show the account and brand names and the avatar persona |
+| **AI video studio** (was "Video editor") | Claude writes, voices, animates and renders short videos from a brief, then hands them to Broadcast. | `projects/code-history-01/stills/*.png`, `trip-social-01/stills/styles/*.png`, or better, a finished video | Your voice recordings, the persona files, SFX with unverified rights. Vendored skills (cstack) aren't your code |
+| **ShapeMint** | Prompt or photo in, printed object out. | See above | See above |
+
+Extra detail for the longer write-ups:
+- **Kart racer**
+  - Fixed 60 Hz deterministic simulation. A lint rule bans randomness and clocks inside the simulation.
+  - Host-authoritative netcode with prediction and re-simulation, plus soak tests on bad networks.
+  - 8 karts simulate in under 1 ms.
+  - About 118k lines, about 40k of them tests.
+- **Trip**
+  - Gemini parses bookings.
+  - A golden test set scores parsing at 82.7% today against a 90% goal, and runs in CI. That is real eval work, which AI-engineer reviewers look for.
+- **AI workflow**
+  - Parallel builder sessions with an orchestrator, which hands off to a fresh session when it runs low on context or budget.
+  - Cost per ticket. Trip v1 cost $440, of which $201 went to orchestration.
+  - Every rule in LESSONS.md comes from a real incident.

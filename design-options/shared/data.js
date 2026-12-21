@@ -1,5 +1,5 @@
 // One content file for all three design options.
-// Sources: resume (Dec 2026 draft) and the Going Merry write-up. Anything still marked "placeholder" needs input.
+// Sources: resume (Dec 2026 draft), the Going Merry write-up and the GitHub repos (Dec 2026). Anything still marked "placeholder" needs input.
 window.PF = {
   name: 'Matt Sharp',
   first: 'Matt',
@@ -40,7 +40,7 @@ window.PF = {
       id: 'goingmerry', name: 'Going Merry', when: 'May 2026 – Present', role: 'Product Engineer · Remote',
       blurb: 'Going Merry builds and ships a portfolio of consumer apps. I joined to test releases and give product feedback, and grew into owning products end to end, from market research to launch.',
       duties: ['QA and testing', 'Scoping', 'Market research', 'Full-stack', 'AI integrations', 'Analytics'],
-      stack: ['React', 'TypeScript', 'Supabase', 'Stripe', 'Resend', 'Vercel', 'MCP'],
+      stack: ['Next.js', 'React', 'TypeScript', 'Claude API', 'Supabase', 'Postgres', 'Stripe', 'Resend', 'Vercel', 'MCP'],
       arc: [
         { t: 'QA and testing', d: 'Tested every release: UI, UX, flows, bugs.' },
         { t: 'Feedback hub', d: 'First full-stack build, an internal tool.' },
@@ -49,18 +49,18 @@ window.PF = {
         { t: 'Analytics platform', d: 'Tracking for every app, via MCP.' }
       ],
       projects: [
-        { t: 'Customer feedback hub', kind: 'Internal tool', mock: 'feedback', tags: ['Internal', 'AI', 'Full-stack'],
-          d: 'One dashboard for feedback from about 50 apps: in-app chat, support email and App Store reviews. AI tags, sorts and translates it, then drafts replies and action items.',
-          part: 'Built it end to end. Automations now answer common issues like payments and cancellations.' },
-        { t: 'Drift', kind: 'Customer-facing', mock: 'site', tags: ['Customer-facing', 'AI', 'Scoped to shipped'],
-          d: 'AI-powered dropshipping: product discovery, storefront generation and order automation.',
-          part: 'Scoped it, ran the market and competitive research, shaped features and architecture, built front and back end with our designer, then maintained and tested it.' },
-        { t: 'Ask Merry', kind: 'Customer-facing', mock: 'assistant', tags: ['Customer-facing', 'AI', 'Back end'],
-          d: 'AI chat analysis that gives insight into your conversations and relationships.',
-          part: 'Built from the designer’s work: the AI integrations and the full back end, with Stripe, Resend, Supabase and Vercel.' },
-        { t: 'Analytics platform', kind: 'Internal tool', mock: 'dashboard', tags: ['Internal', 'MCP', 'Analytics'],
-          d: 'One analytics home for every app and project: onboarding funnels, click heatmaps and more.',
-          part: 'Grew out of the Ask Merry analytics page. I built an MCP server so other developers connect their apps and get tracking automatically.' }
+        { t: 'Customer feedback hub', kind: 'Internal tool', mock: 'feedback', tags: ['Claude Haiku', 'React', 'Supabase'],
+          d: 'One queue for App Store reviews, support email and in-app reports across the company’s apps. Claude tags each item, translates it and drafts a reply.',
+          part: 'Built it end to end. Replies go back out through the channel they came from, and each category moves from draft-only to auto-send as trust grows.' },
+        { t: 'Drift', kind: 'Customer-facing', mock: 'site', tags: ['Next.js', 'Postgres', 'Stripe Connect'],
+          d: 'A dropshipping platform: find products, launch a store or sync to Shopify and Wix, and paid orders go to the supplier automatically.',
+          part: 'Scoped it, ran the market and competitive research, and built front and back end with our designer: storefronts, billing, payouts and a Postgres job queue with retries. Then maintained and tested it.' },
+        { t: 'Ask Merry', kind: 'Customer-facing', mock: 'assistant', tags: ['Claude API', 'Stripe', 'Redis'],
+          d: 'Upload a chat export or a screen recording and Claude writes a report on the relationship. It reads seven messaging apps.',
+          part: 'Built the AI pipeline and the whole back end: structured reports with retries, a paywall where paid text never reaches the browser, Stripe, Resend and our own funnel and tap-heatmap analytics.' },
+        { t: 'Analytics platform', kind: 'Internal tool', mock: 'dashboard', tags: ['MCP', 'Postgres', 'Next.js'],
+          d: 'Event tracking for every app: one tracking plan, onboarding funnels per app, and a live event feed.',
+          part: 'Grew out of the analytics I built for Ask Merry. I wrote an MCP server and Claude Code plugin, so a developer says “connect analytics” and the agent wires up tracking.' }
       ]
     },
     {
@@ -74,10 +74,12 @@ window.PF = {
       blurb: 'Full-stack React and TypeScript apps with AI integrations, built for clients and improved with them through their feedback.',
       duties: ['Client work', 'Full-stack', 'AI integrations'],
       projects: [
-        { t: 'Accounting project', mock: 'ledger', tags: ['Client', 'Placeholder'], d: 'Placeholder: what it was and who it was for.' },
+        { t: 'Crash Course', kind: 'Client · accounting course', mock: 'game', tags: ['Three.js', 'OpenAI', 'Supabase'],
+          d: 'An accounting course turned into a game. The professor lays out lessons on a 2D map; students walk it in 3D and beat quiz bosses at each checkpoint.',
+          part: 'Placeholder until you confirm: the map editor that compiles into a 3D world, an AI tutor that reads the course PDFs and lectures, and quizzes generated from past exams.' },
         { t: 'Websites', mock: 'site', tags: ['Client', 'Web'], d: 'Placeholder: the client sites you designed and shipped.' },
         { t: 'B2B game', mock: 'game', tags: ['Client', 'Game'], d: 'Placeholder: what the game taught or sold, and who played it.' },
-        { t: 'ShapeMint', mock: 'shape', tags: ['Launchpad', 'CTO', 'AI'], d: 'Generate 3D-printable objects with AI, then print them.',
+        { t: 'ShapeMint', kind: 'Launchpad · now CTO', mock: 'shape', tags: ['Meshy', 'Blender', 'Stripe'], d: 'Turn a prompt or a photo into a 3D model, then order a real print from manufacturing partners.',
           part: 'Led 6 engineers through Gogentic’s Launchpad, won first prize at the mid-program competition, now CTO.' }
       ]
     },
@@ -97,13 +99,26 @@ window.PF = {
     }
   ],
   personal: [
-    { t: 'AI workflow', d: 'The agent workflow I build everything with: plan, build, test, ship.', mock: 'workflow', tags: ['Agents', 'Claude Code'], repo: 'claude-workflow' },
-    { t: 'Kart racer', d: 'A kart racing game, from physics to track design.', mock: 'race', tags: ['Game', '3D'], repo: 'kart-racer' },
-    { t: 'Trip', d: 'A travel app for planning and sharing trips.', mock: 'map', tags: ['Travel'], repo: 'Trip' },
-    { t: 'Game night', d: 'Party games for a room full of phones.', mock: 'cards', tags: ['Multiplayer'], repo: '' },
-    { t: 'Broadcast', d: 'Publishing to many channels from one place.', mock: 'feedcast', tags: ['Media', 'AI'], repo: 'broadcast' },
-    { t: 'Video editor', d: 'An AI-assisted video editor.', mock: 'editor', tags: ['Video', 'AI'], repo: 'video-editor' },
-    { t: 'ShapeMint', d: 'AI-generated, 3D-printable objects. Started at Gogentic’s Launchpad, where I am now CTO.', mock: 'shape', tags: ['AI', '3D printing'], repo: 'shapeMint' }
+    { t: 'AI workflow', mock: 'workflow', tags: ['Claude Code', 'Agents', 'Notion'], repo: 'claude-workflow',
+      d: 'The Claude Code plugin I ship everything with: a Notion ticket becomes a tested, reviewed, merged pull request.',
+      pts: ['One orchestrator runs up to three builder agents in parallel', 'Guard rails: protected main, tests before push, QA links checked on production', 'Tracks cost per ticket; every rule traces back to a real incident'] },
+    { t: 'Kart racer', mock: 'race', tags: ['Three.js', 'WebRTC', 'TypeScript'], repo: 'kart-racer', live: 'https://kart-racer-alpha.vercel.app',
+      d: 'A browser kart racer with online multiplayer, split-screen, and phones as controllers.',
+      pts: ['Deterministic 60 Hz simulation with client prediction over WebRTC', 'Custom arcade physics and AI drivers tuned by batch simulations', 'Runs on phones, with performance budgets and visual tests on iPhone and iPad'] },
+    { t: 'Trip', mock: 'map', tags: ['React Native', 'Gemini', 'Supabase'], repo: 'Trip',
+      d: 'An iPhone trip planner: every booking in one wallet, a map-first itinerary, and events on your dates.',
+      pts: ['AI turns booking PDFs, screenshots and TikTok links into cards and map pins', 'A scored test set measures how well it reads bookings (82.7% today, aiming for 90%)', 'Group trips with live updates and shared expenses'] },
+    { t: 'Game night', mock: 'cards', tags: ['Multiplayer'], repo: '',
+      d: 'Placeholder: party games for a room full of phones. Which repo is this?', pts: [] },
+    { t: 'Broadcast', mock: 'feedcast', tags: ['Next.js', 'Claude Code', 'Instagram API'], repo: 'broadcast',
+      d: 'My own system that schedules, posts and measures short videos across social accounts.',
+      pts: ['A Postgres cron scheduler posts through the Instagram API', 'Runs Claude Code sessions as a video factory, with hard spend caps', 'Compares posts at the same age by hook and style'] },
+    { t: 'AI video studio', mock: 'editor', tags: ['Remotion', 'TTS', 'Whisper'], repo: 'video-editor',
+      d: 'Claude writes, voices, animates and renders short videos from a brief, then hands them to Broadcast.',
+      pts: ['Local open-source voices, checked word for word against the script with Whisper', 'Animation in code with Remotion and Three.js, timed to the voice', 'One pipeline from idea to a scheduled post'] },
+    { t: 'ShapeMint', mock: 'shape', tags: ['AI', '3D printing', 'Blender'], repo: 'shapeMint',
+      d: 'Prompt or photo in, printed object out. Started at Gogentic’s Launchpad, where I am now CTO.',
+      pts: ['AI image, AI mesh, Blender repair, print order: one pipeline', 'Five 3D-printing vendors behind one quote and checkout', 'Serverless Blender repairs and hollows meshes to cut print cost'] }
   ],
   // Career bars for the timeline. Start of USF is a guess.
   span: { from: 2021, to: 2027 },
