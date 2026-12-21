@@ -111,3 +111,11 @@
   .mk-flow path{animation:none}
   *{scroll-behavior:auto!important}
 }
+
+/* hand-drawn diagrams (shared/diagrams.js) */
+.dg-svg{display:block;width:100%;height:auto;overflow:visible;margin:0 auto}
+.dg-t{font:400 19px "Kalam","Comic Sans MS",cursive;fill:#1e1e1e}
+.dg-s{font:300 13.5px "Kalam","Comic Sans MS",cursive;fill:#4a4f57}
+.dg-l{font:400 13.5px "Kalam","Comic Sans MS",cursive;fill:#2176ff;}
+.dg-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 15px "Kalam",cursive;color:#4a4f57}
+.dg-legend i{display:inline-block;width:14px;height:14px;border:1.5px solid #1e1e1e;border-radius:4px;vertical-align:-2px;margin-right:6px}

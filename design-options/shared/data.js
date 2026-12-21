@@ -53,16 +53,16 @@ window.PF = {
         { t: 'Analytics platform', d: 'Tracking for every app, via MCP.' }
       ],
       projects: [
-        { t: 'Customer feedback hub', kind: 'Internal tool', mock: 'feedback', tags: ['Claude Haiku', 'React', 'Supabase'],
+        { t: 'Customer feedback hub', dg: 'fb', kind: 'Internal tool', mock: 'feedback', tags: ['Claude Haiku', 'React', 'Supabase'],
           d: 'One queue for App Store reviews, support email and in-app reports across the company’s apps. Claude tags each item, translates it and drafts a reply.',
           part: 'Built it end to end. Replies go back out through the channel they came from, and each category moves from draft-only to auto-send as trust grows.' },
-        { t: 'Drift', kind: 'Customer-facing', mock: 'site', tags: ['Next.js', 'Postgres', 'Stripe Connect'],
+        { t: 'Drift', dg: 'drift', kind: 'Customer-facing', mock: 'site', tags: ['Next.js', 'Postgres', 'Stripe Connect'],
           d: 'A dropshipping platform: find products, launch a store or sync to Shopify and Wix, and paid orders go to the supplier automatically.',
           part: 'Scoped it, ran the market and competitive research, and built front and back end with our designer: storefronts, billing, payouts and a Postgres job queue with retries. Then maintained and tested it.' },
-        { t: 'Ask Merry', kind: 'Customer-facing', mock: 'assistant', tags: ['Claude API', 'Stripe', 'Redis'],
+        { t: 'Ask Merry', dg: 'merry', kind: 'Customer-facing', mock: 'assistant', tags: ['Claude API', 'Stripe', 'Redis'],
           d: 'Upload a chat export or a screen recording and Claude writes a report on the relationship. It reads seven messaging apps.',
           part: 'Built the AI pipeline and the whole back end: structured reports with retries, a paywall where paid text never reaches the browser, Stripe, Resend and our own funnel and tap-heatmap analytics.' },
-        { t: 'Analytics platform', kind: 'Internal tool', mock: 'dashboard', tags: ['MCP', 'Postgres', 'Next.js'],
+        { t: 'Analytics platform', dg: 'mcp', kind: 'Internal tool', mock: 'dashboard', tags: ['MCP', 'Postgres', 'Next.js'],
           d: 'Event tracking for every app: one tracking plan, onboarding funnels per app, and a live event feed.',
           part: 'Grew out of the analytics I built for Ask Merry. I wrote an MCP server and Claude Code plugin, so a developer says “connect analytics” and the agent wires up tracking.' }
       ]
@@ -85,7 +85,7 @@ window.PF = {
         { t: 'Client projects', d: 'Z School, a literacy program, an accounting course.' }
       ],
       projects: [
-        { t: 'ShapeMint', kind: 'Launchpad · CTO', mock: 'shape', tags: ['Meshy', 'Blender', 'Stripe'],
+        { t: 'ShapeMint', dg: 'shape', kind: 'Launchpad · CTO', mock: 'shape', tags: ['Meshy', 'Blender', 'Stripe'],
           d: 'Turn a prompt or a photo into a 3D model, then order a real print from manufacturing partners.',
           part: 'Led a team of 5–6 developers through 12 weeks of building and weekly pitches to the board. We won the midpoint and were picked for funding. As CTO I kept building with a new team.' },
         { t: 'Z School', kind: 'Client · 3–4 projects', mock: 'site', tags: ['Three.js', 'GPT-4o', 'Canvas LMS'], live: 'https://www.zschool.ai',
@@ -94,7 +94,7 @@ window.PF = {
         { t: 'Reading games', kind: 'Client · philanthropy program', mock: 'game', tags: ['React', 'ElevenLabs', 'Supabase'],
           d: 'Over 15 browser games and narrated story adventures that help kids aged 4 to 10 learn to read, for a children’s literacy program.',
           part: 'Built games, AI voice narration with caching and a fallback to the browser’s voice, accounts with progress and parental time limits, and an embed mode that sends each answer to an adaptive learning service.' },
-        { t: 'Crash Course', kind: 'Client · accounting course', mock: 'game', tags: ['Three.js', 'OpenAI', 'Supabase'],
+        { t: 'Crash Course', dg: 'crash', kind: 'Client · accounting course', mock: 'game', tags: ['Three.js', 'OpenAI', 'Supabase'],
           d: 'An accounting course turned into a game. The professor lays out lessons on a 2D map; students walk it in 3D and beat quiz bosses at each checkpoint.',
           part: 'Built the map editor that compiles into a 3D world, an AI tutor that reads the course PDFs and lectures, and quizzes generated from past exams.' }
       ]
@@ -117,25 +117,25 @@ window.PF = {
     }
   ],
   personal: [
-    { t: 'AI workflow', mock: 'workflow', tags: ['Claude Code', 'Agents', 'Notion'], repo: 'claude-workflow',
+    { t: 'AI workflow', dg: 'wf', mock: 'workflow', tags: ['Claude Code', 'Agents', 'Notion'], repo: 'claude-workflow',
       d: 'The Claude Code plugin I ship everything with: a Notion ticket becomes a tested, reviewed, merged pull request.',
       pts: ['One orchestrator runs up to three builder agents in parallel', 'Guard rails: protected main, tests before push, QA links checked on production', 'Tracks cost per ticket; every rule traces back to a real incident'] },
-    { t: 'Kart racer', mock: 'race', tags: ['Three.js', 'WebRTC', 'TypeScript'], repo: 'kart-racer', live: 'https://kart-racer-alpha.vercel.app',
+    { t: 'Kart racer', dg: 'kart', mock: 'race', tags: ['Three.js', 'WebRTC', 'TypeScript'], repo: 'kart-racer', live: 'https://kart-racer-alpha.vercel.app',
       d: 'A browser kart racer with online multiplayer, split-screen, and phones as controllers.',
       pts: ['Deterministic 60 Hz simulation with client prediction over WebRTC', 'Custom arcade physics and AI drivers tuned by batch simulations', 'Runs on phones, with performance budgets and visual tests on iPhone and iPad'] },
-    { t: 'Trip', mock: 'map', tags: ['React Native', 'Gemini', 'Supabase'], repo: 'Trip',
+    { t: 'Trip', dg: 'trip', mock: 'map', tags: ['React Native', 'Gemini', 'Supabase'], repo: 'Trip',
       d: 'An iPhone trip planner: every booking in one wallet, a map-first itinerary, and events on your dates.',
       pts: ['AI turns booking PDFs, screenshots and TikTok links into cards and map pins', 'A scored test set measures how well it reads bookings (82.7% today, aiming for 90%)', 'Group trips with live updates and shared expenses'] },
-    { t: 'Game night', mock: 'cards', tags: ['Realtime', 'Web Audio', 'TypeScript'], repo: 'reverse-speech-app',
+    { t: 'Game night', dg: 'gn', mock: 'cards', tags: ['Realtime', 'Web Audio', 'TypeScript'], repo: 'reverse-speech-app',
       d: 'Party games for a room: one TV hosts, and up to 10 phones join by QR code. No app, no accounts.',
       pts: ['Seven games, including Reverse: copy a word played backwards, then hear your copy flipped', 'No game server: realtime messages with encrypted private answers', 'Tests that play full games across several phones'] },
-    { t: 'Broadcast', mock: 'feedcast', tags: ['Next.js', 'Claude Code', 'Instagram API'], repo: 'broadcast',
+    { t: 'Broadcast', dg: 'video', mock: 'feedcast', tags: ['Next.js', 'Claude Code', 'Instagram API'], repo: 'broadcast',
       d: 'My own system that schedules, posts and measures short videos across social accounts. ShapeMint taught me that a great product still needs marketing, so I built this.',
       pts: ['A Postgres cron scheduler posts through the Instagram API', 'Runs Claude Code sessions as a video factory, with hard spend caps', 'Compares posts at the same age by hook and style'] },
-    { t: 'AI video studio', mock: 'editor', tags: ['Remotion', 'TTS', 'Whisper'], repo: 'video-editor',
+    { t: 'AI video studio', dg: 'video', mock: 'editor', tags: ['Remotion', 'TTS', 'Whisper'], repo: 'video-editor',
       d: 'Claude writes, voices, animates and renders short videos from a brief, then hands them to Broadcast.',
       pts: ['Local open-source voices, checked word for word against the script with Whisper', 'Animation in code with Remotion and Three.js, timed to the voice', 'One pipeline from idea to a scheduled post'] },
-    { t: 'ShapeMint', mock: 'shape', tags: ['AI', '3D printing', 'Blender'], repo: 'shapeMint',
+    { t: 'ShapeMint', dg: 'shape', mock: 'shape', tags: ['AI', '3D printing', 'Blender'], repo: 'shapeMint',
       d: 'Prompt or photo in, printed object out. Born at Gogentic’s Launchpad, where I led the team and became CTO.',
       pts: ['AI image, AI mesh, Blender repair, print order: one pipeline', 'Five 3D-printing vendors behind one quote and checkout', 'Serverless Blender repairs and hollows meshes to cut print cost'] }
   ],

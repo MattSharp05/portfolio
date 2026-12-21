@@ -6,7 +6,7 @@
 <title>Option A · Studio</title>
 <meta name="claude:search" content="Design option A for a personal portfolio: a light, editorial studio-style site with a giant name wordmark, fanned photo cards, a media block that grows on scroll, rolling number counters, tabbed work history, a career timeline and stacking project cards. Placeholder images throughout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Kalam:wght@300;400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/kit.css">
 <style>
 :root{--bg:#edf5fc;--ink:#080708;--mut:#5d6470;--line:rgba(8,7,8,.12);--ac:#2176ff;--card:#fff;--pad:clamp(16px,2.5vw,36px)}
@@ -184,6 +184,27 @@ footer .fr a:hover{color:var(--ac)}
 footer .big{font-weight:600;font-size:13.8vw;letter-spacing:-.065em;line-height:.78;margin:8vh 0 0;white-space:nowrap;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 
+/* how it works */
+.how .board{background:#fff;border-radius:22px;padding:clamp(14px,2.4vw,34px);box-shadow:0 0 0 1px var(--line),0 30px 60px -45px rgba(8,7,8,.35)}
+.how .htabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.how .htabs button{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:background .3s,color .3s}
+.how .htabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.how .cap{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-top:16px}
+.how .cap p{margin:0;color:var(--mut);max-width:720px}
+.how .cap a{font-size:14px;color:var(--ink);white-space:nowrap}
+.dgbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.howbtn{font:inherit;font-size:13px;border:0;border-radius:999px;padding:7px 13px 7px 11px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .25s,color .25s}
+.howbtn:hover{background:var(--ink);color:#fff}
+.howbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.card .img{position:relative}.card .img .howbtn{position:absolute;left:12px;bottom:12px;z-index:2}
+.pc .howbtn{margin:0 0 14px}
+dialog.dlg{border:0;padding:0;border-radius:22px;width:min(1240px,94vw);max-height:90vh;background:#fff;box-shadow:0 40px 120px -30px rgba(8,7,8,.5)}
+dialog.dlg::backdrop{background:rgba(8,7,8,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.dlg .in{padding:clamp(18px,3vw,36px);overflow:auto;max-height:90vh}
+dialog.dlg .dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+dialog.dlg h3{font-size:clamp(24px,2.4vw,34px);font-weight:400;letter-spacing:-.03em;margin:0}
+dialog.dlg .x{border:0;background:var(--bg);border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer}
+dialog.dlg p{color:var(--mut);margin:12px 0 0;max-width:760px}
 @media (max-width:860px){
   header{grid-template-columns:1fr auto}.pill{display:none}
   .mnav{display:flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60}
@@ -271,6 +292,13 @@ footer .big{font-weight:600;font-size:13.8vw;letter-spacing:-.065em;line-height:
     <div class="gantt" id="gantt"></div>
   </section>
 
+  <section id="how" class="wrap how" aria-labelledby="hw">
+    <div class="sh"><h2 id="hw">How It <em class="s">Works</em></h2><p>Hand-drawn maps of how the bigger builds fit together. Every project card has one too.</p></div>
+    <div class="htabs" role="tablist" aria-label="Diagrams" id="htabs"></div>
+    <div class="board"><div class="dgbox" id="hbox"></div></div>
+    <div class="cap"><p id="hcap"></p><a href="diagrams.html">All diagrams &rarr;</a></div>
+  </section>
+
   <section id="personal" class="wrap">
     <div class="sh"><h2>Built On My <em class="s">Own Time</em></h2><p>Personal apps and games, and the AI workflow I build all of them with.</p></div>
     <div class="pstack" id="pstack"></div>
@@ -290,9 +318,11 @@ footer .big{font-weight:600;font-size:13.8vw;letter-spacing:-.065em;line-height:
   </div>
   <p class="big" aria-hidden="true">Matthew Sharp</p>
 </footer>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt"><div class="in"><div class="dh"><h3 id="dlgt"></h3><button class="x" id="dlgx" aria-label="Close">&times;</button></div><div class="dgbox" id="dlgb"></div><p id="dlgp"></p></div></dialog>
 
 <script src="shared/data.js"></script>
 <script src="shared/kit.js"></script>
+<script src="shared/diagrams.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
@@ -318,9 +348,9 @@ $('#tabs').insertAdjacentHTML('beforeend', D.work.map((w, i) =>
 function panelHTML(w) {
   const n = w.projects.length;
   const projects = n ? `<div class="grid">${w.projects.map((p, i) => `
-    <a class="card" href="#"><div class="top"><span>${p.tags.join(', ')}</span><span>${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span></div>
-    <div class="img"><div data-mock="${p.mock}" style="height:100%"></div></div>
-    <div class="bot"><div class="hd"><h4>${p.t}</h4>${p.kind ? `<span>${p.kind}</span>` : ''}</div><p>${p.d}</p>${p.part ? `<p class="part"><b>My part:</b> ${p.part}</p>` : ''}</div></a>`).join('')}</div>`
+    <article class="card"><div class="top"><span>${p.tags.join(', ')}</span><span>${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span></div>
+    <div class="img"><div data-mock="${p.mock}" style="height:100%"></div>${p.dg ? `<button class="howbtn" data-dg="${p.dg}" type="button"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="5" height="4" rx="1"/><rect x="9.5" y="9.5" width="5" height="4" rx="1"/><path d="M6.5 4.5h3a2 2 0 0 1 2 2v3"/></svg>How it works</button>` : ''}</div>
+    <div class="bot"><div class="hd"><h4>${p.t}</h4>${p.kind ? `<span>${p.kind}</span>` : ''}</div><p>${p.d}</p>${p.part ? `<p class="part"><b>My part:</b> ${p.part}</p>` : ''}</div></article>`).join('')}</div>`
     : `<div class="small-note">${w.small ? `Projects at ${w.name} will go here as they ship.` : `Placeholder: one or two projects from ${w.name}, with screenshots.`}</div>`;
   const arc = w.arc ? `<p class="lab2">How the role grew</p><div class="arc" style="--n:${w.arc.length}"><span class="line"></span><ol>${w.arc.map(a => `<li><b>${a.t}</b><span>${a.d}</span></li>`).join('')}</ol></div>` : '';
   return `<div class="co"><h3>${w.name}</h3><div class="d"><div class="meta">${w.role} · ${w.when}</div><p>${w.blurb}</p>
@@ -339,7 +369,7 @@ $('#gantt').innerHTML = `<div class="g-cols">${Array.from({ length: span }, (_, 
 
 $('#pstack').innerHTML = D.personal.map((p, i) => `<article class="pc" style="--i:${i}">
   <div class="img"><div data-mock="${p.mock}" style="height:100%"></div></div>
-  <div class="tx"><div class="n">${String(i + 1).padStart(2, '0')} / ${String(D.personal.length).padStart(2, '0')}</div><h3>${p.t}</h3><p>${p.d}</p>${p.pts && p.pts.length ? `<ul class="pts">${p.pts.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<div class="chips">${p.tags.map(t => `<span>${t}</span>`).join('')}</div></div></article>`).join('');
+  <div class="tx"><div class="n">${String(i + 1).padStart(2, '0')} / ${String(D.personal.length).padStart(2, '0')}</div><h3>${p.t}</h3><p>${p.d}</p>${p.pts && p.pts.length ? `<ul class="pts">${p.pts.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${p.dg ? `<button class="howbtn" data-dg="${p.dg}" type="button"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="5" height="4" rx="1"/><rect x="9.5" y="9.5" width="5" height="4" rx="1"/><path d="M6.5 4.5h3a2 2 0 0 1 2 2v3"/></svg>How it works</button>` : ''}<div class="chips">${p.tags.map(t => `<span>${t}</span>`).join('')}</div></div></article>`).join('');
 
 $('#mq').innerHTML = Array(4).fill(`<span>Open to work</span><em class="s">—</em><span>Product</span><em class="s">·</em><span>AI engineering</span><em class="s">·</em><span>Testing</span><em class="s">—</em>`).join('');
 
@@ -393,7 +423,34 @@ function mark(id) {
     links.forEach(a => a !== hit && a.removeAttribute('aria-current'));
   });
 }
-const areas = [['', '.hero'], ['', '.state'], ['', '#grow'], ['', '.intro'], ['school', '#school'], ['work', '#work'], ['work', '#journey'], ['personal', '#personal'], ['contact', '#contact']];
+
+// How it works: featured diagrams, plus a dialog for any card's diagram
+const DG = window.Diagrams, narrow = matchMedia('(max-width:760px)');
+const featured = ['wf', 'shape', 'video', 'mcp'];
+let hcur = 'wf', hseen = false;
+$('#htabs').innerHTML = featured.map((id, i) => `<button role="tab" aria-selected="${i === 0}" data-id="${id}">${DG.specs[id].title}</button>`).join('');
+function drawHow(anim) { const svg = DG.render($('#hbox'), hcur, { vertical: narrow.matches }); $('#hcap').textContent = DG.specs[hcur].cap; if (anim) DG.play(svg); }
+drawHow(false);
+$('#htabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  hcur = b.dataset.id; $$('#htabs button').forEach(x => x.setAttribute('aria-selected', x === b)); drawHow(true);
+});
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !hseen) { hseen = true; drawHow(true); o.disconnect(); } }), { threshold: .35 }).observe($('#hbox'));
+narrow.addEventListener('change', () => drawHow(false));
+const dlg = $('#dlg');
+document.addEventListener('click', e => {
+  const b = e.target.closest('.howbtn'); if (!b) return;
+  e.preventDefault();
+  const id = b.dataset.dg, sp = DG.specs[id];
+  $('#dlgt').textContent = sp.title; $('#dlgp').textContent = sp.cap;
+  dlg.showModal(); if (lenis) lenis.stop();
+  DG.play(DG.render($('#dlgb'), id, { vertical: narrow.matches }), true);
+});
+$('#dlgx').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { if (lenis) lenis.start(); });
+
+const areas = [['', '.hero'], ['', '.state'], ['', '#grow'], ['', '.intro'], ['school', '#school'], ['work', '#work'], ['work', '#journey'], ['personal', '#how'], ['personal', '#personal'], ['contact', '#contact']];
 let current = null;
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { current = e.target.dataset.nav; mark(current); }
