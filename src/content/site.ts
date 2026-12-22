@@ -34,6 +34,7 @@ export const PF: Site = {
   value: [
     { t: 'I know what works', d: 'I test every release at Going Merry and have seen up close which apps and ads win and which don’t. That judgment goes into everything I scope.' },
     { t: 'I start with the problem', d: 'At Gogentic I was on calls with clients, working out what they actually needed, then building it. At Pagan and alfred_ I took ideas from scratch to scoped products.' },
+    { t: 'I build for web and mobile', d: 'React and Next.js on the web, React Native and Expo on iPhone and Android. At Pagan I built and maintained cross-platform mobile apps, and on my own I am building Trip, an iPhone app, in React Native.' },
     { t: 'I ship quality, fast', d: 'My Software Studio is a Claude Code workflow built on a real software lifecycle: tickets, parallel builders, tests, review and QA. Every project I ship makes it better.' },
     { t: 'I think past the launch', d: 'A good product still needs users. My Video Studio and Broadcast make, post and measure the marketing, built on what I learned from the ads that worked.' }
   ],
@@ -142,11 +143,10 @@ export const PF: Site = {
       ]
     },
     {
-      id: 'pagan', name: 'Pagan Interactive', when: 'Jan 2025 – Jun 2025', role: 'Product Associate · Tampa, FL',
-      blurb: 'My first job after college, at an app studio in Tampa. Pure product work: we scoped six or seven apps from idea to tickets. The studio ran out of money before launch, but what I learned there about scoping products is what I use every day.',
-      lesson: 'Scoping apps from idea to tickets: the product thinking I still start every build with.',
-      note: 'The studio closed before launch, so there is nothing to show here. The scoping habits carry into every project on this site.',
-      duties: ['Ideation', 'Competitive analysis', 'Research', 'PRDs', 'Jira'],
+      id: 'pagan', name: 'Pagan Interactive', when: 'Jan 2025 – Jun 2025', role: 'Software Engineer · Tampa, FL',
+      blurb: 'My first job after college, at an app studio in Tampa. I built and maintained cross-platform mobile apps with React, TypeScript and React Native, and helped take them from idea to scoped tickets.',
+      lesson: 'Shipping mobile apps for iPhone and Android from one React Native codebase, and scoping them before writing any code.',
+      duties: ['React Native', 'Cross-platform mobile', 'React', 'TypeScript', 'Scoping'],
       projects: []
     }
   ],
@@ -157,8 +157,8 @@ export const PF: Site = {
     { t: 'Kart racer', dg: 'kart', mock: 'race', tags: ['Three.js', 'WebRTC', 'TypeScript'], repo: 'kart-racer', live: 'https://kart-racer-alpha.vercel.app',
       d: 'A browser kart racer with online multiplayer, split-screen, and phones as controllers.',
       pts: ['Deterministic 60 Hz simulation with client prediction over WebRTC', 'Custom arcade physics and AI drivers tuned by batch simulations', 'Runs on phones, with performance budgets and visual tests on iPhone and iPad'] },
-    { t: 'Trip', dg: 'trip', mock: 'map', tags: ['React Native', 'Gemini', 'Supabase'], repo: 'Trip',
-      d: 'An iPhone trip planner: every booking in one wallet, a map-first itinerary, and events on your dates.',
+    { t: 'Trip', dg: 'trip', mock: 'map', tags: ['React Native', 'Expo', 'Gemini', 'Supabase'], repo: 'Trip',
+      d: 'An iPhone trip planner built in React Native: every booking in one wallet, a map-first itinerary, and events on your dates.',
       pts: ['AI turns booking PDFs, screenshots and TikTok links into cards and map pins', 'A scored test set measures how well it reads bookings (82.7% today, aiming for 90%)', 'Group trips with live updates and shared expenses'] },
     { t: 'Game night', dg: 'gn', mock: 'cards', tags: ['Realtime', 'Web Audio', 'TypeScript'], repo: 'reverse-speech-app',
       d: 'Party games for a room: one TV hosts, and up to 10 phones join by QR code. No app, no accounts.',
